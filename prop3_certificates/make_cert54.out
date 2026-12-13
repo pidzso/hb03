@@ -1,0 +1,66 @@
+top-set program solved by the simplex method in 317s: G* = 1036799.999976
+  refinement 0: max residual 2^-34
+  refinement 1: max residual 2^-75
+  refinement 2: max residual 2^-113
+  refinement 3: max residual 2^-153
+  refinement 4: max residual 2^-196
+  refinement 5: max residual 2^-235
+  refinement 6: max residual 2^-277
+  refinement 7: max residual 2^-318
+  refinement 8: max residual 2^-358
+  refinement 9: max residual 2^-398
+  refinement 10: max residual 2^-439
+  refinement 11: max residual 2^-481
+  refinement 12: max residual 2^-521
+  refinement 13: max residual 2^-562
+  refinement 14: max residual 2^-602
+  refinement 15: max residual 2^-645
+  refinement 16: max residual 2^-684
+  refinement 17: max residual 2^-725
+  refinement 18: max residual 2^-765
+  refinement 19: max residual 2^-808
+  refinement 20: max residual 2^-848
+  refinement 21: max residual 2^-889
+  refinement 22: max residual 2^-931
+  refinement 23: max residual 2^-970
+  refinement 24: max residual 2^-1011
+  refinement 25: max residual 2^-1053
+  refinement 26: max residual 2^-1093
+  refinement 27: max residual 2^-1138
+  refinement 28: max residual 2^-1176
+  refinement 29: max residual 2^-1219
+  refinement 30: max residual 2^-1258
+  refinement 31: max residual 2^-1300
+  refinement 32: max residual 2^-1341
+  refinement 33: max residual 2^-1382
+  refinement 34: max residual 2^-1423
+  refinement 35: max residual 2^-1462
+  refinement 36: max residual 2^-1504
+  refinement 37: max residual 2^-1546
+  refinement 38: max residual 2^-1585
+  refinement 39: max residual 2^-1625
+  refinement 40: max residual 2^-1667
+  refinement 41: max residual 2^-1707
+  refinement 42: max residual 2^-1748
+  refinement 43: max residual 2^-1788
+  refinement 44: max residual 2^-1829
+  refinement 45: max residual 2^-1871
+  refinement 46: max residual 2^-1910
+  refinement 47: max residual 2^-1950
+  refinement 48: max residual 2^-1992
+  refinement 49: max residual 2^-2032
+  refinement 50: max residual 2^-2074
+  refinement 51: max residual 2^-2115
+  refinement 52: max residual 2^-2155
+  refinement 53: max residual 2^-2196
+  refinement 54: max residual 2^-2237
+  refinement 55: max residual 2^-2277
+  refinement 56: max residual 2^-2321
+  refinement 57: max residual 2^-2361
+  refinement 58: max residual 2^-2402
+  refinement 59: max residual 2^-2442
+  refinement 60: max residual 2^-2485
+  exact duals reconstructed and verified: B^T y = c_B (largest denominator 1168 bits)
+(n,m)=(5,4): G* = 1036799.999976 (689s)
+local programs solved for 762 orbits of the others' rankings; max residual 2.73e-12 (725s)
+wrote cert_54.json: 463 positive dominance and 59031 positive swap multipliers (exact); total time 725s

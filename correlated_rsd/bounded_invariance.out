@@ -1,0 +1,8 @@
+n=4 m=3 rule=swap: 5184 tests, 0 violations
+n=5 m=4 rule=swap: 3000 tests, 0 violations
+n=5 m=4 rule=reversal: 3000 tests, 0 violations
+n=6 m=5 rule=swap: 2000 tests, 0 violations
+n=6 m=5 rule=reversal: 2000 tests, 104 violations
+profile ['caedb', 'eadcb', 'bacde', 'bcdea', 'adbec', 'bcdae'] agent 6 changes to bcdea
+  agent 2, house d: 1/720 -> 1/360
+  agent 5, house d: 11/80 -> 49/360

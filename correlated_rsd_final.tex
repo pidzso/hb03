@@ -1,0 +1,778 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+
+\journal{Journal of Mathematical Economics}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\definecolor{hc}{HTML}{257de0}   % blue
+\definecolor{he}{HTML}{f47230}   % orange
+\definecolor{lightgray}{HTML}{f0efec}
+
+
+\setlength{\emergencystretch}{1.5em}
+
+\newcommand{\RSD}{\mathrm{RSD}}
+\newcommand{\SD}{\mathrm{SD}}
+\newcommand{\nothing}{\varnothing}
+\newcommand{\sd}{\succeq^{\mathrm{sd}}}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{\texorpdfstring{Improving Random Serial Dictatorship through Correlated Lotteries}{Improving Random Serial Dictatorship through Correlated Lotteries}}
+
+\author[sztaki,bme]{Gergely Cs\'aji}
+\ead{csajigergely@sztaki.hu}
+\author[cry]{Bal\'azs Pej\'o\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\ead{pejo@crysys.hu}
+\affiliation[sztaki]{organization={HUN-REN Institute for Computer Science and Control (SZTAKI)}, addressline={Kende u. 13-17}, postcode={1111}, city={Budapest}, country={Hungary}}
+\affiliation[bme]{organization={Budapest University of Technology and Economics}, addressline={M\H{u}egyetem rkp. 3}, postcode={1111}, city={Budapest}, country={Hungary}}
+\affiliation[cry]{organization={CrySyS Lab, Budapest University of Technology and Economics}, addressline={M\H{u}egyetem rkp. 3}, postcode={1111}, city={Budapest}, country={Hungary}}
+
+\begin{abstract}
+Random serial dictatorship (RSD) is ex-post efficient, strategy-proof and treats equals equally. Can a mechanism retain these properties and give every agent a lottery at least as good as under RSD at every preference profile, in the sense of stochastic dominance, with a strict improvement somewhere? We resolve an open question of Ben Zaquen and Holzman (2026) by constructing correlated RSD: when there are more agents than houses and at least three houses, the new mechanisms retain all three axioms and dominate RSD. The improvement comes from correlating the identity of the last available house with the identity of its recipient. The mechanisms preserve anonymity, neutrality, the distribution of the set of assigned agents and the ease of sampling an allocation under RSD. Last-pair RSD also satisfies bounded invariance. A linear programming formulation identifies undominated mechanisms, and exact computational certificates establish the optimality of our mechanisms with one surplus agent and three or four houses. In the balanced five-agent market, a computer-assisted proof establishes that RSD is undominated, even though it is not the unique mechanism satisfying the axioms. Simulations show modest absolute welfare gains, but these amount to about half of the expected-rank gap between RSD and probabilistic serial in small markets.
+\end{abstract}
+
+\begin{keyword}
+random assignment \sep random serial dictatorship \sep strategy-proofness \sep stochastic dominance \sep correlated lotteries
+\JEL C78 \sep D47 \sep D63 \sep D82
+\end{keyword}
+
+\end{frontmatter}
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+Public housing, dormitory rooms and school seats are often allocated without money, by lottery. The best-known lottery mechanism is \emph{random serial dictatorship} (RSD) \cite{AS1998}: the agents are put in a uniformly random order, and each in turn takes his favourite house among those still available. RSD has three properties that are hard to give up. It is \emph{ex-post efficient}: every assignment it can produce is Pareto efficient. It \emph{treats equals equally}: agents who report the same ranking get the same lottery. And it is \emph{strategy-proof}: whatever the others report, reporting one's true ranking gives a lottery at least as good as any misreport, where ``at least as good'' means first-order stochastic dominance (for every house, the probability of getting that house or a better one is at least as large). We call these three properties \emph{the axioms}.
+
+Is RSD the best mechanism satisfying the axioms? The usual difficulty in improving RSD is that efficiency gains can come at the cost of incentives or fairness. We show that, in markets with a surplus of agents, there is no need to make this trade-off: a simple change in the way RSD uses randomness yields welfare gains without sacrificing any of its three classical properties. Following Basteck and Ehlers \cite{BE2023} and Ben Zaquen and Holzman \cite{BZH2026}, say that a mechanism \emph{dominates} RSD if at every profile of rankings it gives every agent a lottery at least as good as RSD does, and at some profile it gives some agent a strictly better one. Ben Zaquen and Holzman study $n$ agents and $m$ houses, every house being acceptable to every agent, and ask (their Remark~14) whether RSD can be dominated by a mechanism satisfying the axioms. They answer yes when $n\geq m+2\geq 4$ and when $4\leq n\leq m-1$, and leave two cases open: one more agent than houses ($n=m+1\geq 4$) and as many agents as houses ($n=m\geq 5$).
+
+\paragraph{Results} We settle the first case and the smallest instance of the second, and we show how improving RSD leads to undominated mechanisms. The gains hold at every preference profile in the sense of weak stochastic dominance, and thus for every compatible expected-utility representation, rather than only on average or for a particular choice of utilities.
+\begin{itemize}
+\item \emph{Domination with a surplus agent} (Theorem~\ref{thm:main}). If $n>m\geq3$, in particular if $n=m+1$, a family of mechanisms that we call correlated RSD satisfies the axioms and dominates RSD. Each of them is anonymous and neutral, and can be run in time $O(nm)$, like RSD, whenever the comparison permutation can be sampled within that time. The simplest of them is also boundedly invariant (Proposition~\ref{prop:bi}), showing that the constrained-efficiency conclusion of Basteck and Ehlers \cite{BE2023} does not extend to the subdomain with a commonly worst-ranked dummy house.
+\item \emph{Undominated mechanisms} (Theorem~\ref{thm:undom} and Corollary~\ref{cor:lp}). For all $n$ and $m$, a linear program maximizes the agents' total gain over RSD among mechanisms that satisfy the axioms and are at least as good as RSD for everybody. Its optimal solutions are undominated, and RSD is undominated if and only if its optimal value is zero. For $n=m+1$ with three or four houses, our simplest correlated mechanisms are optimal (Proposition~\ref{prop:small}, computer-assisted). With several surplus agents and three houses, numerical optimization finds mechanisms that gain several times more than correlated RSD.
+\item \emph{The balanced case} (Theorem~\ref{thm:nm5}, computer-assisted). If $n=m=5$, RSD is undominated. Together with the results of Ben Zaquen and Holzman, this leaves the dominance question open only for $n=m\geq6$. We also show that, in any balanced market, a strategy-proof improvement cannot be confined to a fixed pair of agents across all their possible reports, holding the others' preferences fixed (Proposition~\ref{prop:pair}).
+\end{itemize}
+
+\paragraph{The idea: correlate what RSD keeps independent} When there are more agents than houses, look at the order RSD draws. The first $m-1$ agents, the \emph{front}, take all houses but one. The next two agents, the \emph{contenders}, compete for the one house that is left; the first of them gets it and the second gets nothing, as does everybody after them. So two random events decide the contenders' fate: which house is left, which depends on the order of the front, and which contender comes first. RSD draws them independently. Figure~\ref{fig:intro} shows the smallest case. With four agents and three houses $a,b,c$, if agents~2 and~3 form the front, the leftover house is $b$ or $c$ depending on which of them chooses first, each with probability $\tfrac12$. Agent~1 prefers $b$, agent~4 prefers $c$, and under RSD each of them ends up with $b$, with $c$ and with nothing with probabilities $\tfrac14,\tfrac14,\tfrac12$. If instead the leftover house is given to the contender who prefers it, agent~1 gets $b$ and agent~4 gets $c$, each with probability $\tfrac12$: both are better off, and nobody else is affected. Strategy-proofness survives because a contender cannot influence which houses are at stake and can only lose by misstating which of the two he prefers.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small]
+\node[draw=gray!60, rounded corners, align=left, inner sep=5pt] (prefs) at (0,0) {\textbf{Rankings}\\[2pt] agents 1, 2: \ $a\succ b\succ c$\\ agents 3, 4: \ $a\succ c\succ b$};
+\node[draw=gray!60, rounded corners, align=left, inner sep=4pt, anchor=west] (o1) at (2.7,0.55) {front order 2, 3: \ 2 takes $a$, 3 takes $c$ \ $\Rightarrow$ \ \textcolor{hc}{\textbf{$b$ is left}}};
+\node[draw=gray!60, rounded corners, align=left, inner sep=4pt, anchor=west] (o2) at (2.7,-0.55) {front order 3, 2: \ 3 takes $a$, 2 takes $b$ \ $\Rightarrow$ \ \textcolor{he}{\textbf{$c$ is left}}};
+\draw[-{Stealth[length=2mm]}, gray] (prefs.east) -- (o1.west);
+\draw[-{Stealth[length=2mm]}, gray] (prefs.east) -- (o2.west);
+\node[text width=6.0cm, align=left, anchor=north west, fill=lightgray, rounded corners, inner sep=5pt] (rsd) at (-2.2,-1.45) {\textbf{RSD.} A fair coin, independent of which house is left, decides which contender (1 or 4) gets it.\\[4pt]
+\begin{tabular}{@{}lccc@{}} & $b$ & $c$ & nothing\\ agent 1 & $\frac14$ & $\frac14$ & $\frac12$\\ agent 4 & $\frac14$ & $\frac14$ & $\frac12$\end{tabular}};
+\node[text width=6.0cm, align=left, anchor=north west, fill=lightgray, rounded corners, inner sep=5pt] (cor) at (4.45,-1.45) {\textbf{Correlated RSD.} The house that is left goes to the contender who prefers it.\\[4pt]
+\begin{tabular}{@{}lccc@{}} & $b$ & $c$ & nothing\\ agent 1 & \textcolor{hc}{$\frac12$} & $0$ & $\frac12$\\ agent 4 & $0$ & \textcolor{he}{$\frac12$} & $\frac12$\end{tabular}};
+\end{tikzpicture}
+\caption{The smallest example ($n=4$, $m=3$), conditional on agents 2 and 3 choosing first. Both contenders gain, and every other agent receives what he would receive under RSD.}
+\label{fig:intro}
+\end{figure}
+
+\paragraph{Last-pair RSD} The mechanism that settles the open case does this systematically. Besides the actual order of the front, it looks at the order in which the last two front agents are exchanged. If the two orders leave different houses and the contenders disagree about which of the two is better, the leftover goes to the contender who prefers it; otherwise RSD's rule applies. Each front order is as likely to be the actual one as the one compared with, so the four situations formed by the two front orders and the two orders of the contenders are equally likely, and within them the correlation only moves each house to the contender who likes it more (Figure~\ref{fig:four}). Comparing with the reversed front instead of the swapped one can yield larger gains, and any inverse-symmetric way of choosing the order to compare with works.
+
+\paragraph{Why a surplus agent is needed} The trade needs a contender who may end up with nothing. When there are as many agents as houses, the last two agents share the last two houses, and if they disagree about these two houses each already gets his favourite. With five agents and five houses no other improvement exists either (Theorem~\ref{thm:nm5}).
+
+\paragraph{The broader point} A lottery mechanism is determined not only by the distribution of each random draw it makes but also by how the draws are coupled. RSD couples the two draws independently, leaving room for welfare improvements. Coupling them differently keeps the mechanism as simple as before and, here, makes some agents better off at no one's expense, while retaining strategy-proofness and ex-post efficiency.
+
+Section~\ref{sec:model} introduces the model, Section~\ref{sec:corr} correlated RSD and the main theorem, and Section~\ref{sec:undom} the total gain and the undominated mechanisms. Section~\ref{sec:nm} treats the balanced case, Section~\ref{sec:sim} reports simulations, and Section~\ref{sec:disc} discusses the economic implications and open questions.
+
+\subsection{Related work}
+
+\paragraph{Characterizations of RSD and the dominance question} Bogomolnaia and Moulin \cite{BM2001} show that for three agents and three houses RSD is the only mechanism satisfying the axioms, and that RSD is not ordinally efficient in general. Basteck and Ehlers \cite{BE2023} show that the characterization fails when $n,m\geq5$: other anonymous and neutral mechanisms satisfy the axioms. They also show that, in their model, where every agent receives a house, RSD is not dominated by any mechanism that is strategy-proof and \emph{boundedly invariant}. Ben Zaquen and Holzman \cite{BZH2026} complete the classification of the pairs $(n,m)$ for which the axioms single out RSD: they do when $n\leq3$ and when $n=m=4$, and not otherwise. RSD has also been characterized by obvious strategy-proofness \cite{PT2026}, by probabilistic monotonicity \cite{Basteck2025} and by nonbossiness of the underlying deterministic mechanism \cite{Bade2020}; see also \cite{BGR2023}.
+
+\paragraph{How Ben Zaquen and Holzman obtain their results, and how ours differ} Their uniqueness results are analytic: for $n=3$ they reduce to profiles at which all agents have the same favourite house, and for $n=m=4$ they argue by induction on a measure of disagreement among the agents. Their dominating mechanisms are local perturbations. For $m=2$ and $n\geq4$ they give an explicit mechanism, which they extend to $n\geq m+2$ by adding auxiliary agents and houses who choose first; for $4\leq n\leq m-1$ they shift a small probability $\varepsilon$ in one agent's lottery towards a better house at four agents and five houses, and extend this in the same way. Our approach differs in four ways. First, one explicit mechanism, defined by the same rule for all $n>m\geq3$, dominates RSD; it changes the outcome at a large share of profiles rather than by $\varepsilon$, and its gain has a closed form (Proposition~\ref{prop:value}). Second, the idea is structural: the improvement comes from coupling two draws that RSD makes independently, which also explains why it needs a surplus agent. Third, we show that improving RSD ends at undominated mechanisms and reduce the dominance question to the sign of the value of a linear program. Fourth, our result at $n=m=5$ is computer-assisted, through certificates that can be checked in exact arithmetic. It also separates two questions: for $n=m=5$ the axioms do not single out RSD \cite{BE2023}, yet no mechanism satisfying them dominates RSD.
+
+\paragraph{Efficiency of RSD} RSD is ex-post efficient but not ordinally efficient \cite{BM2001}; the share of profiles at which it is ordinally efficient vanishes as the number of house types grows \cite{Manea2009}, while in large markets with many copies of each house it becomes equivalent to the probabilistic serial rule \cite{CK2010}. No strategy-proof and symmetric mechanism is efficient with respect to cardinal utilities \cite{Zhou1990}, and strategy-proofness conflicts with fairness and efficiency requirements stronger than ours \cite{Martini2016,Nesterov2017}. Erdil \cite{Erdil2014} shows that RSD can be dominated when agents may prefer remaining unassigned.
+
+\paragraph{Correlated lotteries} How the random draws of an allocation mechanism are correlated has been studied mainly in school choice, where deferred acceptance breaks ties by lotteries. Erdil and Ergin \cite{EE2008} show that tie-breaking causes efficiency losses, and Pathak and Sethuraman \cite{PS2011} show that single and multiple lotteries yield equivalent mechanisms when schools are indifferent among students. Arnosti \cite{Arnosti2023} and Ashlagi and Nikzad \cite{AN2020} compare a single lottery with independent lotteries across schools, and find that the comparison depends on the length of students' lists and on the competition for seats. Ashlagi and Shi \cite{AS2014} keep a mechanism's assignment probabilities fixed and choose a correlated lottery that implements them, to keep neighbours together. Closest to ours, Aziz, Bir\'o, Cs\'aji and Demeulemeester \cite{ABCD2026} show that correlating tie-breaking lotteries can make every student better off ex ante. We correlate the draws inside RSD itself, which changes the agents' lotteries and dominates RSD while keeping strategy-proofness. Computing RSD's probabilities is \#P-complete \cite{ABB2013,SS2015}.
+
+%======================================================================
+\section{Model}\label{sec:model}
+%======================================================================
+
+Let $N=\{1,\dots,n\}$ be a set of agents and $H$ a set of $m$ houses, and let $\nothing\notin H$ stand for receiving no house. A \emph{ranking} is a strict linear order $\succ$ on $H$, extended to $H\cup\{\nothing\}$ by $h\succ\nothing$ for all $h\in H$; thus every house is acceptable. Let $\mathcal R$ be the set of the $m!$ rankings. For $\succ\,\in\mathcal R$ and $k\in\{1,\dots,m\}$, let $U_k(\succ)$ be the set of the $k$ houses ranked highest by $\succ$; we call such sets \emph{top sets} of $\succ$. The \emph{rank} of $x\in H\cup\{\nothing\}$ is $r_\succ(x)=1+|\{h\in H:h\succ x\}|$, so $r_\succ(\nothing)=m+1$. A \emph{profile} is a tuple $P=(\succ_i)_{i\in N}\in\mathcal R^N$. We write $P_{-i}$ for the rankings of the agents other than $i$, and $(\succ'_i,P_{-i})$ for the profile obtained from $P$ by replacing $\succ_i$ with $\succ'_i$.
+
+\paragraph{Assignments and mechanisms} An \emph{assignment} is a map $a\colon N\to H\cup\{\nothing\}$ such that $a(i)\neq a(j)$ whenever $i\neq j$ and $a(i)\in H$. It is \emph{Pareto efficient} at $P$ if there is no assignment $b$ with $b(i)\succeq_i a(i)$ for all $i$ and $b(i)\succ_i a(i)$ for some $i$. Let $\mathcal A$ be the set of assignments and $\Delta(\mathcal A)$ the set of probability distributions (lotteries) on $\mathcal A$. A \emph{mechanism} is a map $f\colon\mathcal R^N\to\Delta(\mathcal A)$. Its \emph{random assignment} at $P$ is the matrix $x^f(P)\in[0,1]^{N\times(H\cup\{\nothing\})}$ with entries $x^f_{ix}(P)=\Pr_{a\sim f(P)}[a(i)=x]$. Row $x^f_i(P)$ is agent $i$'s lottery over $H\cup\{\nothing\}$, and for $T\subseteq H$ we write $x^f_i(P,T)=\sum_{h\in T}x^f_{ih}(P)$. For mechanisms $f_1,\dots,f_r$ and weights $\alpha_1,\dots,\alpha_r\geq0$ summing to one, the \emph{mixture} $\sum_k\alpha_kf_k$ maps $P$ to $\sum_k\alpha_kf_k(P)$; its random assignment is $\sum_k\alpha_kx^{f_k}(P)$.
+
+\paragraph{Stochastic dominance} Let $p,q$ be lotteries over $H\cup\{\nothing\}$ and $\succ\,\in\mathcal R$. We say that $p$ is \emph{at least as good as} $q$ for $\succ$, and write $p\sd_\succ q$, if $p(U_k(\succ))\geq q(U_k(\succ))$ for every $k\in\{1,\dots,m\}$; this is first-order stochastic dominance with respect to $\succ$. We say that $p$ is \emph{strictly better} than $q$ for $\succ$ if $p\sd_\succ q$ and $p\neq q$, equivalently, if moreover one of these inequalities is strict.
+
+\paragraph{Axioms} A mechanism $f$ may have the following properties.
+\begin{itemize}
+\item \emph{Ex-post efficiency}: for every profile $P$, $f(P)$ assigns probability one to assignments that are Pareto efficient at $P$.
+\item \emph{Strategy-proofness}: $x^f_i(P)\sd_{\succ_i}x^f_i(\succ'_i,P_{-i})$ for every profile $P$, agent $i$ and ranking $\succ'_i$.
+\item \emph{Equal treatment of equals}: $x^f_i(P)=x^f_j(P)$ for every profile $P$ and agents $i,j$ with $\succ_i=\succ_j$.
+\end{itemize}
+We call these three properties \emph{the axioms}. A permutation $\pi$ of $N$ acts on profiles by $(\pi P)_{\pi(i)}=\succ_i$, and a permutation $\sigma$ of $H$ acts by letting each agent rank $\sigma(h)$ above $\sigma(h')$ in $\sigma P$ if and only if he ranks $h$ above $h'$ in $P$; we set $\sigma(\nothing)=\nothing$. The mechanism $f$ is \emph{anonymous} if $x^f_{\pi(i)x}(\pi P)=x^f_{ix}(P)$, and \emph{neutral} if $x^f_{i\sigma(x)}(\sigma P)=x^f_{ix}(P)$, for all $P$, $i$, $x$, $\pi$ and $\sigma$. Anonymity implies equal treatment: if $\succ_i=\succ_j$, the transposition $\pi$ of $i$ and $j$ fixes $P$.
+
+\paragraph{Dominance} A mechanism $f$ \emph{weakly dominates} a mechanism $g$ if $x^f_i(P)\sd_{\succ_i}x^g_i(P)$ for every profile $P$ and agent $i$, and it \emph{dominates} $g$ if moreover $x^f_i(P)\neq x^g_i(P)$ for some $P$ and $i$. A mechanism that satisfies the axioms is \emph{undominated} if no mechanism that satisfies the axioms dominates it. Weak dominance is transitive, and since $p(U_k(\succ))$ is linear in $p$, a mixture of mechanisms that weakly dominate $g$ weakly dominates $g$.
+
+\paragraph{Serial dictatorship} An \emph{order} is a sequence $d=(d_1,\dots,d_n)$ that lists every agent once; let $\mathcal D$ be the set of the $n!$ orders. For a profile $P$, the assignment $\SD_d(P)$ lets $d_1,d_2,\dots,d_n$ choose in turn: $d_t$ receives his most preferred house among those not received by $d_1,\dots,d_{t-1}$, or $\nothing$ if no house is left. \emph{Random serial dictatorship} is the mechanism $\RSD(P)=\frac1{n!}\sum_{d\in\mathcal D}\delta_{\SD_d(P)}$, where $\delta_a$ is the lottery that selects $a$. It satisfies the axioms and is anonymous and neutral. The following lemma is the only fact about efficiency that we use.
+
+\begin{lemma}[{\cite[Lemma~2.1]{BZH2026}}]\label{lem:sd}
+An assignment is Pareto efficient at $P$ if and only if it equals $\SD_d(P)$ for some order $d$. Consequently, a mechanism $f$ is ex-post efficient if and only if for every profile $P$ there are weights $w_{P,d}\geq0$ with $\sum_{d\in\mathcal D}w_{P,d}=1$ such that $f(P)=\sum_{d\in\mathcal D}w_{P,d}\,\delta_{\SD_d(P)}$.
+\end{lemma}
+
+We also use that a strategy-proof mechanism cannot react to how an agent orders the houses within a top set of his ranking.
+
+\begin{lemma}\label{lem:topset}
+Let $g$ be strategy-proof, fix the reports of all agents but $i$, and let $T$ be a set of houses. All rankings of $i$ of which $T$ is a top set give $i$ the same probability of receiving a house in $T$.
+\end{lemma}
+
+\begin{proof}
+If $T$ is a top set of both $\succ$ and $\succ'$, strategy-proofness for an agent with ranking $\succ$ who could report $\succ'$ says that $\succ$ gives $T$ at least the probability that $\succ'$ gives it; exchanging the roles gives the reverse inequality.
+\end{proof}
+
+%======================================================================
+\section{Correlated RSD}\label{sec:corr}
+%======================================================================
+
+In this section $n>m\geq 3$. Fix a profile $P$. For a sequence $F=(F_1,\dots,F_{m-1})$ of distinct agents, let $F_1,\dots,F_{m-1}$ choose in turn as in serial dictatorship; exactly one house is not chosen, and we call it the \emph{leftover} $L(F)$ (it depends on $P$, which we suppress). For an order $d$ we call $F=(d_1,\dots,d_{m-1})$ the \emph{front order}, its set of agents the \emph{front}, $d_m$ and $d_{m+1}$ the \emph{contenders}, and $(d_{m+2},\dots,d_n)$ the \emph{tail}. In $\SD_d(P)$ the first contender $d_m$ receives $L(F)$, and the second contender and the tail receive nothing.
+
+Let $S_{m-1}$ be the group of permutations of the positions $\{1,\dots,m-1\}$. For $F$ as above and $\tau\in S_{m-1}$ let $F\tau=(F_{\tau(1)},\dots,F_{\tau(m-1)})$; then $(F\tau)\sigma=F(\tau\sigma)$ for all $\tau,\sigma$. A \emph{comparison rule} is a probability distribution $\rho$ on $S_{m-1}$ that is \emph{inverse-symmetric}: $\rho(\tau)=\rho(\tau^{-1})$ for all $\tau$. Examples of comparison rules are (we identify a permutation with the point mass on it):
+\begin{itemize}
+\item the \emph{swap}, the transposition of the positions $m-2$ and $m-1$, which exchanges the last two front agents;
+\item the \emph{reversal}, $\tau(t)=m-t$, which reverses the whole front;
+\item the \emph{reshuffle}, the uniform distribution on $S_{m-1}$, which compares with an independent random order of the front;
+\item mixtures of these, such as the identity with probability $1-\alpha$ and the reversal with probability $\alpha$.
+\end{itemize}
+The swap and the reversal are involutions, so the corresponding point masses are inverse-symmetric, and so are the uniform distribution and every mixture of inverse-symmetric distributions.
+
+\begin{definition}\label{def:corr}
+Let $\rho$ be a comparison rule, and let $\Omega=\mathcal D\times S_{m-1}$ carry the probability measure $\Pr[(d,\tau)]=\rho(\tau)/n!$. For $\omega=(d,\tau)\in\Omega$ and a profile $P$, let $F=(d_1,\dots,d_{m-1})$, $i=d_m$, $j=d_{m+1}$, $L=L(F)$ and $L'=L(F\tau)$. The \emph{winner} is
+\[
+W(\omega,P)=\begin{cases} j & \text{if } L\neq L',\ L'\succ_i L \text{ and } L\succ_j L',\\ i & \text{otherwise,}\end{cases}
+\]
+and the assignment $a_\omega(P)$ gives every front agent the house he receives in $\SD_d(P)$, gives $L$ to the winner and gives nothing to every other agent. \emph{Correlated RSD} $f_\rho$ maps $P$ to the distribution of $a_\omega(P)$ when $\omega$ is drawn from $\Pr$. \emph{Last-pair RSD} and \emph{reverse RSD} are $f_\rho$ for the swap and for the reversal.
+\end{definition}
+
+In words: the leftover goes to the first contender, unless the front order and the comparison order leave different houses and the two contenders disagree on which of them is better, in which case it goes to the contender who prefers the actual leftover. On the same space $\Omega$, RSD is the distribution of $\SD_d(P)$, which is $a_\omega(P)$ with the winner replaced by $i$. We use this coupling throughout. The assignment $a_\omega(P)$ equals $\SD_{d'}(P)$, where $d'$ is $d$ with $i$ and $j$ exchanged if $W(\omega,P)=j$; so $f_\rho$ is ex-post efficient by Lemma~\ref{lem:sd}. After sampling $d$ and $\tau$, drawing an outcome takes two passes of serial dictatorship over the front. Thus $f_\rho$ can be run in time $O(nm)$, as RSD, provided that sampling $\tau$ takes at most $O(nm)$ time, as it does for the swap, reversal and uniform reshuffle. If $\rho$ always picks the identity, $f_\rho$ is RSD.
+
+Everything rests on the following observation, illustrated in Figure~\ref{fig:four}.
+
+\begin{lemma}\label{lem:four}
+Let $\rho$ be a comparison rule. Let $S$ be a set of $m-1$ agents, $i\neq j$ agents outside $S$, $Q$ an order of the remaining agents, and $G,G'$ orders of $S$ (possibly $G=G'$). Let $C$ be the event that the front is $S$, $\{d_m,d_{m+1}\}=\{i,j\}$, the tail is $Q$, and $\{F,F\tau\}=\{G,G'\}$. If $\Pr[C]>0$, then conditionally on $C$ the pair $(F,d_m)$ is uniformly distributed on $\{G,G'\}\times\{i,j\}$. Consequently, for every profile $P$, with $h=L(G)$ and $h'=L(G')$:
+\begin{enumerate}
+\item on $C$, every front agent receives the same house under $f_\rho$ as under RSD, and the tail receives nothing;
+\item if $h=h'$, or if $i$ and $j$ rank $h$ and $h'$ in the same order, then on $C$ each contender receives the same under $f_\rho$ as under RSD;
+\item if $h\succ_i h'$ and $h'\succ_j h$, then conditionally on $C$, under RSD each contender receives $h$, $h'$ and nothing with probabilities $\frac14$, $\frac14$, $\frac12$, whereas under $f_\rho$, $i$ receives $h$ with probability $\frac12$, $j$ receives $h'$ with probability $\frac12$, and each receives nothing otherwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $E$ be the event that the front is $S$, the contenders are $\{i,j\}$ and the tail is $Q$. Conditionally on $E$, the front order $F$ is uniform on the orders of $S$, the order of the contenders is uniform, and $\tau$ has distribution $\rho$; the three are independent. If $G=G'$, then $C$ forces $F=G$ and the claim is immediate. If $G\neq G'$, there is a unique $\tau_0$ with $G\tau_0=G'$, and then $G'\tau_0^{-1}=G$. Hence
+\begin{align*}
+\Pr[F=G,\ F\tau=G'\mid E]&=\Pr[F=G\mid E]\,\rho(\tau_0)=\Pr[F=G'\mid E]\,\rho(\tau_0^{-1})\\
+&=\Pr[F=G',\ F\tau=G\mid E],
+\end{align*}
+which together with the independent uniform order of the contenders proves the first claim. Part~1 holds because the front chooses in the order $F$ under both mechanisms. On $C$, if $F=G$ then $(L,L')=(h,h')$, and if $F=G'$ then $(L,L')=(h',h)$. In part~2 the first case of the definition of $W$ never applies, so $d_m$ receives $L$ under both mechanisms. In part~3, checking the four values of $(F,d_m)$ shows that the winner receives $h$ exactly when it is $i$ and $h'$ exactly when it is $j$: $i$ wins both situations with $F=G$ and $j$ wins both with $F=G'$. Under RSD, $d_m$ receives $L$, which gives the stated probabilities.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{p{3.9cm}|p{4.2cm}|p{4.2cm}}
+ & $i$ chooses before $j$ & $j$ chooses before $i$\\ \hline
+front order $G$, compared with $G'$:\newline \textcolor{hc}{$h$} is at stake & RSD: $i$ gets \textcolor{hc}{$h$}\newline correlated: $i$ gets \textcolor{hc}{$h$} & RSD: $j$ gets \textcolor{hc}{$h$}\newline correlated: \textbf{$i$} gets \textcolor{hc}{$h$}\\ \hline
+front order $G'$, compared with $G$:\newline \textcolor{he}{$h'$} is at stake & RSD: $i$ gets \textcolor{he}{$h'$}\newline correlated: \textbf{$j$} gets \textcolor{he}{$h'$} & RSD: $j$ gets \textcolor{he}{$h'$}\newline correlated: $j$ gets \textcolor{he}{$h'$}
+\end{tabular}
+\caption{The four equally likely situations of Lemma~\ref{lem:four} when $i$ prefers \textcolor{hc}{$h$} and $j$ prefers \textcolor{he}{$h'$}. Under RSD each contender gets each house with probability $\frac14$; under correlated RSD each gets the house he prefers with probability $\frac12$.}
+\label{fig:four}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $n>m\geq 3$ and let $\rho$ be a comparison rule. Correlated RSD $f_\rho$ is ex-post efficient, anonymous, neutral and strategy-proof, and it weakly dominates RSD. If $\rho$ is not concentrated on the identity, $f_\rho$ dominates RSD. In particular, last-pair RSD and reverse RSD dominate RSD.
+\end{theorem}
+
+\begin{proof}
+Ex-post efficiency was noted above. Renaming agents maps the measure $\Pr$ to itself and renaming houses commutes with serial dictatorship, so $f_\rho$ is anonymous and neutral. The events $C$ of Lemma~\ref{lem:four} with $\Pr[C]>0$ partition $\Omega$ up to a null set, and they do not depend on the profile. Hence every agent's lottery under $f_\rho$, and under RSD, is the average over these events of his conditional lotteries, weighted by $\Pr[C]$. Since $\sd_\succ$ is preserved by such averages, it suffices to compare conditional lotteries on each event $C$.
+
+\emph{Weak dominance.} Front and tail agents fare the same under both mechanisms. A contender fares the same, except in part~3 of Lemma~\ref{lem:four}, where $i$ gets $h$ with probability $\frac12$ instead of getting $h$ and $h'$ with probability $\frac14$ each. As he prefers $h$, his probability of getting $h$ or better rises from $\frac14$ to $\frac12$, and his probability of getting $h'$ or better stays $\frac12$; the same holds for $j$ with $h'$.
+
+\emph{Strategy-proofness.} Fix an agent $k$ and a misreport. Whether $k$ is in the front, a contender or in the tail, and which event $C$ occurs, is decided by $\omega$ alone. In the front he receives his favourite house among those left by the agents before him, whose choices do not depend on his report, so truth is best for him for every $\omega$. (His report may change $L'$, but that only affects the contenders.) In the tail he receives nothing. As a contender, his report does not affect $h$, $h'$ or the probabilities of the events $C$, and matters only through how he ranks $h$ against $h'$. Say he truly prefers $h$. If the other contender prefers $h'$, truth gives him $h$ with probability $\frac12$, while the misreport gives him $h$ and $h'$ with probability $\frac14$ each. If the other contender prefers $h$, truth gives him $h$ and $h'$ with probability $\frac14$ each, while the misreport gives him $h'$ with probability $\frac12$. In both cases truth gives at least as much probability to $h$, and both reports give $\{h,h'\}$ probability $\frac12$, so truth is at least as good.
+
+\emph{Strictness.} Let $\rho(\tau)>0$ with $\tau$ not the identity, let $p$ be the smallest position with $\tau(p)\neq p$, and let $q=\tau(p)$; then $q>p$ and $\tau^{-1}(p)>p$. Take houses $a,b,c,e_1,\dots,e_{m-3}$ (there are no houses $e_t$ if $m=3$). Let agents~1 and~2 rank $a\succ b\succ c$ above all other houses, agents~3 and~4 rank $a\succ c\succ b$ above all other houses, and agent $4+t$ rank $e_t$ first ($t=1,\dots,m-3$). Let $G$ be an order of the front $\{2,3,5,\dots,m+1\}$ with agent~2 in position $p$ and agent~3 in position $q$. Each agent $4+t$ takes $e_t$. In $G$, agent~2 chooses before agent~3, so 2 takes $a$, 3 takes $c$, and $b$ is left. In $G\tau$, position $p$ holds agent~3 and agent~2 comes later, so $c$ is left. With contenders~1 and~4 this is part~3 of Lemma~\ref{lem:four} with $G'=G\tau$, an event of positive probability, so agent~1 is strictly better off.
+\end{proof}
+
+\paragraph{\texorpdfstring{Equality of access and the equal-division guarantee}{Equality of access and the equal-division guarantee}}
+Correlated RSD preserves not only each agent's probability of receiving a house, but also the entire distribution of the set of agents receiving houses. Indeed, condition on any event $C$ of Lemma~\ref{lem:four}. The front agents are assigned, the tail agents are not, and each of the two contenders is the winner with probability $1/2$ under either mechanism. Consequently, at every profile $P$, the set of assigned agents under $f_\rho$ is uniformly distributed over the $\binom{n}{m}$ subsets of $N$ of size $m$, just as under RSD. In particular,
+\[
+ x_i^{f_\rho}(P,H)=\frac mn\qquad\text{for every }i\in N.
+\]
+In fact, the equality of individual assignment probabilities is necessary for any feasible mechanism $g$ that weakly dominates RSD: dominance implies $x_i^g(P,H)\geq m/n$ for every $i$, and feasibility implies $\sum_{i\in N}x_i^g(P,H)\leq m$. Thus every inequality is an equality. Since the assignment probability stays fixed, dominance over RSD amounts to improving the distribution of houses conditional on receiving one. Correlated RSD additionally preserves the joint distribution of who gets a house, though the identity of the winner in a particular realization may change.
+
+Another fairness guarantee follows immediately from dominance. Let $e$ denote the equal-division lottery that gives each house probability $1/n$ and gives $\nothing$ probability $1-m/n$. Under RSD, if agent $i$ is among the first $k$ agents, at least one of his $k$ most preferred houses is available. Hence, for every $k=1,\ldots,m$,
+\[
+ x_i^{f_\rho}(P,U_k(\succ_i))\geq x_i^{\RSD}(P,U_k(\succ_i))\geq\frac{k}{n}=e(U_k(\succ_i)).
+\]
+Thus every agent weakly prefers his lottery to equal division in the sense of stochastic dominance. This is a lower bound on each agent's lottery, not a claim of envy-freeness between agents with different preferences.
+
+At $(n,m)=(4,3)$ the front has two agents, so the swap and the reversal coincide. Last-pair RSD then changes the outcome at 450 of the 1296 profiles, and at each of them at least two agents are strictly better off. At the profile of Figure~\ref{fig:intro}, every agent's lottery over his first, second and third choice improves from $(\frac14,\frac5{12},\frac1{12})$ to $(\frac14,\frac12,0)$.
+
+\begin{remark}[Inverse symmetry is needed]\label{rem:sym}
+If $\rho$ is not inverse-symmetric, the four situations of Lemma~\ref{lem:four} need not be equally likely, and $f_\rho$ can be worse than RSD for some agent. Let $(n,m)=(6,5)$ with houses $a,b,c,v,e$, let $\rho$ be the point mass on the cyclic permutation $\tau=(1\,2\,4)$ of the front positions, and let agents $1,\dots,6$ report $a\,b\,c\,v\,e$, $a\,v\,b\,c\,e$, $a\,b\,e\,c\,v$, $a\,b\,c\,v\,e$, $a\,b\,c\,v\,e$ and $e\,v\,c\,b\,a$ (best first). An exact computation over all $720$ orders shows that agents 1, 4 and 5 receive a house with probability $\frac{299}{360}<\frac56$, their probability under RSD. Using $\tau$ and $\tau^{-1}$ with probability $\frac12$ each restores inverse symmetry, and Theorem~\ref{thm:main} applies.
+\end{remark}
+
+\subsection{\texorpdfstring{Bounded invariance}{Bounded invariance}}\label{sec:bi}
+
+Basteck and Ehlers \cite{BE2023} show that, on the full domain of strict rankings when every agent receives a house, no strategy-proof and boundedly invariant mechanism dominates RSD. We next show that last-pair RSD retains bounded invariance in our setting.
+
+\noindent A mechanism $f$ is \emph{boundedly invariant} \cite{BH2012,BE2023} if, for every profile $P$, agent $k$, house $a\in H$, and ranking $\succ'_k$ that agrees with $\succ_k$ from the top down to and including $a$, we have
+\[
+x^f_{ih}(P)=x^f_{ih}(\succ'_k,P_{-k})
+\quad\text{for all }i\in N\text{ and }h\in H\text{ with }h\succeq_k a.
+\]
+In other words, changing only the ranking of houses strictly below $a$ does not change any agent's probability of any house in the \emph{changing agent's} unchanged weak upper contour set. Equivalently, if every agent keeps his ranking down to a given house $h$ unchanged, then the entire column of assignment probabilities for $h$ is unchanged (apply the one-agent condition successively).
+
+\begin{proposition}\label{prop:bi}
+Let $n>m\geq3$. Last-pair RSD is boundedly invariant.
+\end{proposition}
+
+\begin{proof}
+Let agent $k$ change his ranking to one that agrees with $\succ_k$ from the top down to a house $a$, and let $U=\{h\in H:h\succeq_k a\}$ be his unchanged weak upper contour set. We show that for every $\omega=(d,\tau)$ each house of $U$ goes to the same agent in $a_\omega$ at both profiles; averaging over $\omega$ gives the claim. We use the following fact~($\ast$) about serial dictatorship along any sequence of agents that contains $k$. The agents before $k$ choose the same at both profiles. If a house of $U$ is available at $k$'s turn, $k$ takes the same house at both profiles, and the whole run is the same; otherwise every house of $U$ was taken before $k$'s turn, by the same agents at both profiles.
+
+We distinguish two cases according to the position of $k$.
+
+\medskip
+\noindent\textbf{Case 1: $k$ is not in the front.}
+Both front orders $F$ and $F\tau$ produce the same outcomes
+at the two profiles. In particular, $L$ and $L'$ are unchanged.
+
+If $L\notin U$, every house in $U$ is assigned to the same
+front agent at both profiles, and we are done.
+Otherwise, let $L\in U$. We distinguish two subcases:
+\begin{itemize}
+    \item If $k$ is in the tail, his report does not affect
+    the winner.
+    \item If $k$ is a contender, his relative ranking of
+    $L$ and $L'$ is unchanged, since $L\in U$.
+    Hence the winner is unchanged.
+\end{itemize}
+Thus every house in $U$ is assigned to the same agent
+at both profiles.
+
+\medskip
+\noindent\textbf{Case 2: $k$ is in the front.}
+By $(\ast)$ applied to $F$, every house in $U$ assigned to
+a front agent is assigned to the same agent at both profiles.
+
+If $L\notin U$, this accounts for every house in $U$,
+and we are done.
+
+Now suppose that $L\in U$.
+Since $L$ is available at $k$'s turn in $F$, by $(\ast)$
+the entire run of $F$, including the leftover $L$,
+is unchanged.
+Let $x$ be the house chosen by $k$ in $F$.
+Since $k$ chooses $x$ while $L$ is available, we have
+$x\neq L$ and $x\in U$.
+
+As neither contender changes his report, it suffices to
+show that $L'$ is also unchanged.
+To this end, we show that at least one house in $U$
+is available at $k$'s turn in $F\tau$.
+
+\begin{itemize}
+    \item \textit{$k$ is not one of the last two front agents.}
+    The agents preceding $k$ are the same in $F$ and $F\tau$,
+    in the same order. Hence both $x$ and $L$ are available.
+
+    \item \textit{$k$ is the last front agent in $F$.}
+    In $F\tau$, agent $k$ chooses one position earlier.
+    Hence $L$ is still available.
+
+    \item \textit{$k$ is the second-to-last front agent in $F$.}
+    In $F\tau$, exactly one additional agent chooses before
+    $k$. Since both $x$ and $L$ are available at $k$'s turn
+    in $F$, at least one of them remains available at his
+    turn in $F\tau$.
+\end{itemize}
+
+In each subcase, a house in $U$ is available at $k$'s turn
+in $F\tau$. Therefore, by $(\ast)$, the entire run of
+$F\tau$ is unchanged, and so is $L'$.
+
+Consequently, the winner is unchanged, and every house
+in $U$ is assigned to the same agent at both profiles.
+
+This completes the proof.
+\end{proof}
+
+For $n=m+1$, adding a dummy house ranked last by every agent identifies our setting with a subdomain of the balanced assignment model. On this subdomain, Theorem~\ref{thm:main} and Proposition~\ref{prop:bi} show that the constrained-efficiency conclusion of Basteck and Ehlers no longer holds: last-pair RSD dominates RSD while retaining both strategy-proofness and bounded invariance. This does not contradict their theorem on the full domain. Bounded invariance does not hold for every correlated RSD: reverse RSD violates it at $(n,m)=(6,5)$, as a front agent who chooses late in the reversed order can change $L'$, and thereby the winner, by reordering houses below $a$ (see the supplementary material).
+
+%======================================================================
+\section{Total gain and undominated mechanisms}\label{sec:undom}
+%======================================================================
+
+Theorem~\ref{thm:main} gives many mechanisms that dominate RSD, and some of them dominate others: at $(n,m)=(5,4)$, for instance, reverse RSD dominates last-pair RSD (verified by exhaustive enumeration in the supplementary material; see also Section~\ref{sec:small}). Does improving ever stop? To answer this we measure a mechanism by one number.
+
+\begin{definition}\label{def:gain}
+The \emph{total gain} of a mechanism $f$ is
+\[
+G(f)=\sum_{P\in\mathcal R^N}\ \sum_{i\in N}\ \sum_{k=1}^m\Big(x^f_i\big(P,U_k(\succ_i)\big)-x^{\RSD}_i\big(P,U_k(\succ_i)\big)\Big).
+\]
+\end{definition}
+
+For a lottery $p$ over $H\cup\{\nothing\}$ and a ranking $\succ$, each $x$ with $r_\succ(x)\leq m$ lies in exactly $m+1-r_\succ(x)$ of the sets $U_1(\succ),\dots,U_m(\succ)$, so
+\begin{equation}\label{eq:rank}
+\sum_{k=1}^m p\big(U_k(\succ)\big)=m+1-\mathbb E_{x\sim p}\big[r_\succ(x)\big].
+\end{equation}
+Hence $G(f)$ is the total decrease in expected rank relative to RSD, summed over all profiles; equivalently, $G(f)/(m!)^n$ is the expected decrease of the agents' total expected rank when the profile is drawn uniformly from $\mathcal R^N$. The total gain has one property that we use throughout:
+\begin{equation}\label{eq:mono}
+\text{if } f \text{ dominates } g, \text{ then } G(f)>G(g),
+\end{equation}
+since every term $x^f_i(P,U_k(\succ_i))$ is at least the corresponding term for $g$, and if all of them were equal then $x^f_i(P)=x^g_i(P)$ for all $P$ and $i$.
+
+\subsection{The gain of correlation}
+
+For correlated RSD the total gain has a closed form.
+
+\begin{proposition}\label{prop:value}
+Let $n>m\geq 3$ and let $\rho$ be a comparison rule. Draw a profile $P$ uniformly from $\mathcal R^N$ and, independently, $(d,\tau)$ from $\Pr$, and let $\kappa(\rho)$ be the probability that $L(F)\neq L(F\tau)$. Then $f_\rho$ lowers the expected total rank of the agents by exactly $\frac{m+1}{12}\,\kappa(\rho)$; that is, $G(f_\rho)=(m!)^n\,\frac{m+1}{12}\,\kappa(\rho)$. For last-pair RSD, $\kappa=\frac16$ for every $m$.
+\end{proposition}
+
+\begin{proof}
+Couple $f_\rho$ and RSD through $\omega=(d,\tau)$ as in Section~\ref{sec:corr}. Front and tail agents receive the same under both, and the contender who does not receive $L$ gets $\nothing$ under both. So the decrease in the agents' total rank is $r_{\succ_i}(L)-r_{\succ_W}(L)$, where $i=d_m$ and $W=W(\omega,P)$, and it is nonzero only if $W=j$. Condition on $\omega$ and on the rankings of all agents other than $i$ and $j$. Then $L$ and $L'$ are fixed, and $\succ_i$ and $\succ_j$ are independent and uniform on $\mathcal R$. If $L\neq L'$, the conditional expected decrease is
+\begin{align*}
+&\Pr[L'\succ_iL]\,\Pr[L\succ_jL']\,\Big(\mathbb E\big[r_{\succ_i}(L)\mid L'\succ_iL\big]-\mathbb E\big[r_{\succ_j}(L)\mid L\succ_jL'\big]\Big)\\
+&\qquad=\frac14\Big(\frac{2(m+1)}3-\frac{m+1}3\Big)=\frac{m+1}{12},
+\end{align*}
+because the positions of $L$ and $L'$ in a uniform ranking form a uniformly random pair of distinct elements of $\{1,\dots,m\}$, whose larger element has mean $\frac{2(m+1)}3$ and whose smaller element has mean $\frac{m+1}3$. If $L=L'$ the decrease is zero. Taking expectations gives $\frac{m+1}{12}\,\kappa(\rho)$, and multiplying by $(m!)^n$ gives $G(f_\rho)$ by~\eqref{eq:rank}.
+
+For the swap, only the last two front agents' choices change, and they choose among the same three houses in both orders. The leftover changes exactly when they rank the same of these houses first and different ones second; as their rankings are independent of the earlier front agents' and uniform, this has probability $\frac13\cdot\frac12=\frac16$.
+\end{proof}
+
+So last-pair RSD lowers the expected rank by $\frac{m+1}{72n}$ per agent, which is $\frac1{72}$ when $n=m+1$, whatever $m$. Under impartial culture, a comparison rule gains more precisely when it yields different leftovers more often: for the reversal at $(n,m)=(5,4)$, enumerating all fronts gives $\kappa=\frac5{16}$, almost twice as much. No correlated RSD lowers the total expected rank by more than $\frac{m+1}{12}$.
+
+\subsection{Undominated mechanisms}
+
+By \eqref{eq:mono}, a mechanism with the largest total gain in a class of mechanisms cannot be dominated within that class. We apply this to the class of mechanisms that satisfy the axioms and weakly dominate RSD. For a profile $P$ and an order $d$, let $X(P,d)$ be the random assignment of $\delta_{\SD_d(P)}$, a $0$--$1$ matrix. Consider the linear program
+\begin{equation}\tag{LP}\label{eq:lp}
+\begin{aligned}
+G^*=\max\ & \sum_{P}\sum_{i}\sum_{k=1}^m\Big(x_i\big(P,U_k(\succ_i)\big)-x^{\RSD}_i\big(P,U_k(\succ_i)\big)\Big)\\
+\text{s.t.}\ & x(P)=\textstyle\sum_{d}w_{P,d}\,X(P,d),\ \ \sum_{d}w_{P,d}=1,\ \ w_{P,d}\geq0\quad\text{for all } P,\\
+& x_i(P)\sd_{\succ_i}x_i(\succ'_i,P_{-i})\quad\text{for all } P,i,\succ'_i,\\
+& x_i(P)=x_j(P)\quad\text{if } \succ_i=\succ_j,\\
+& x_i(P)\sd_{\succ_i}x^{\RSD}_i(P)\quad\text{for all } P,i.
+\end{aligned}
+\end{equation}
+Each constraint $p\sd_\succ q$ stands for the $m$ linear inequalities $p(U_k(\succ))\geq q(U_k(\succ))$, $k\in [m]$.
+By Lemma~\ref{lem:sd}, a feasible solution $w$ of~\eqref{eq:lp} is the same as a mechanism
+\[
+f(P)=\sum_{d\in\mathcal D}w_{P,d}\,\delta_{\SD_d(P)}
+\]
+that satisfies the axioms and weakly dominates RSD, and the objective is $G(f)$.
+
+\begin{theorem}\label{thm:undom}
+Let $n,m\geq1$. The program~\eqref{eq:lp} has an optimal solution, and it has one that is anonymous and neutral. Every optimal solution is a mechanism that is undominated among mechanisms satisfying the axioms. If $n>m\geq3$, then $G^*>0$ and every optimal solution dominates RSD.
+\end{theorem}
+
+\begin{proof}
+\emph{Existence.} The feasible set of~\eqref{eq:lp} is a polytope, since it is defined by finitely many linear constraints and contained in a product of simplices. It is not empty, because RSD is feasible, and the objective is linear. Hence an optimal solution exists.
+
+\emph{Undominated.} Let $f^*$ be optimal, and suppose that a mechanism $g$ satisfying the axioms dominates $f^*$. By transitivity $g$ weakly dominates RSD, so $g$ is feasible, and $G(g)>G(f^*)$ by~\eqref{eq:mono}, which contradicts optimality.
+
+\emph{Symmetry.} For permutations $\pi$ of $N$ and $\sigma$ of $H$ and a mechanism $f$, let $f^{\pi\sigma}$ be the mechanism that applies $f$ to the renamed profile $\pi\sigma P$ and then undoes the renaming in the outcome. Because RSD is anonymous and neutral and the axioms do not depend on names, $f^{\pi\sigma}$ is feasible whenever $f$ is, and $G(f^{\pi\sigma})=G(f)$ since renaming permutes the terms of $G$. The average of $f^{*\pi\sigma}$ over all $\pi$ and $\sigma$ is therefore feasible, by convexity, and optimal, and it is anonymous and neutral.
+
+\emph{Dominating RSD.} If $n>m\geq3$, last-pair RSD is feasible with positive total gain by Theorem~\ref{thm:main} and~\eqref{eq:mono}, so $G^*>0=G(\RSD)$. An optimal $f^*$ weakly dominates RSD and has a larger total gain, so it differs from RSD for some agent at some profile, and thus dominates RSD.
+\end{proof}
+
+A maximizer is a concrete mechanism: at the reported profile it draws an order $d$ with probability $w_{P,d}$ and runs serial dictatorship. The program also gives a finite reformulation of Ben Zaquen and Holzman's question.
+
+\begin{corollary}\label{cor:lp}
+For all $n,m\geq1$, RSD is undominated among mechanisms satisfying the axioms if and only if $G^*=0$.
+\end{corollary}
+
+
+By Corollary~\ref{cor:lp}, Theorem~\ref{thm:main}, Theorem~\ref{thm:nm5} below and the results of \cite{BZH2026}, the sign of $G^*$ is known for all $(n,m)$ except $n=m\geq6$: $G^*=0$ when $n\leq3$, when $m=1$ and when $n=m\leq5$, and $G^*>0$ otherwise.
+
+\subsection{\texorpdfstring{Optimal mechanisms in small markets}{Optimal mechanisms in small markets}}\label{sec:small}
+
+Computing the weights means solving~\eqref{eq:lp}, which has one block of variables per profile and is possible only in small markets. There, correlated RSDs turn out to be optimal.
+
+\begin{proposition}[computer-assisted]\label{prop:small}
+For $(n,m)=(4,3)$ the optimal value of~\eqref{eq:lp} is $G^*=72$, which last-pair RSD attains. For $(n,m)=(5,4)$ it is $G^*=1{,}036{,}800$, which reverse RSD attains. Hence last-pair RSD is undominated at $(4,3)$, and reverse RSD is undominated at $(5,4)$, even among mechanisms that are ex-post efficient and strategy-proof but need not treat equals equally.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:value}, $G(\text{last-pair RSD})=6^4\cdot\frac4{12}\cdot\frac16=72$ at $(4,3)$, and $G(\text{reverse RSD})=24^5\cdot\frac5{12}\cdot\frac5{16}=1{,}036{,}800$ at $(5,4)$. For the upper bounds we use exact rational certificates, supplied in the supplementary material. Let $D(x)$ be the vector of weak-dominance inequalities and $S(x)$ the vector of strategy-proofness inequalities for adjacent swaps, each written with a nonnegative left-hand side. Every feasible mechanism satisfies $D(x),S(x)\geq0$. The certificates give nonnegative rational multipliers $\lambda,\mu$ such that
+\[
+G(x)\leq G(x)+\lambda^\top D(x)+\mu^\top S(x).
+\]
+Write the right-hand side as $C+\sum_{P,i,h}b_{Pih}x_{ih}(P)$, where $h$ ranges over $H\cup\{\nothing\}$ and $C$ is constant. By Lemma~\ref{lem:sd}, it is at most
+\[
+C+\sum_P\max_{d\in\mathcal D}\sum_i b_{Pi,\SD_d(P)(i)}.
+\]
+The supplementary checker evaluates this expression in exact rational arithmetic, obtaining $72$ and $1{,}036{,}800$, respectively. The multipliers are indexed by renaming orbits of inequalities, with the same multiplier applied to every labelled inequality in an orbit; thus the bound holds without imposing symmetry or equal treatment on the mechanism. Since last-pair and reverse RSD attain the respective bounds, the claimed optimality and undominatedness follow.
+\end{proof}
+
+With several surplus agents, numerical evidence indicates that correlated RSD is no longer optimal. Solving~\eqref{eq:lp} numerically gives $G^*\approx 1{,}296$ at $(n,m)=(5,3)$, three times the total gain of last-pair RSD, and $G^*\approx733{,}099.5$ at $(8,3)$, almost eight times as much: correlated RSD trades only between the two contenders, whereas an optimal mechanism can trade among all agents who may end up without a house. In absolute terms these gains are still small, at most $0.056$ ranks per agent for $n\leq8$ and $m=3$. %Beyond these sizes we could not compute $G^*$: at $(6,4)$, where~\eqref{eq:lp} has $19{,}941$ profile orbits and $1.8$ million efficient assignments, column generation started from reverse RSD solved three restricted programs, with up to $188{,}000$ columns, without finding a better mechanism, and after about twelve minutes the next restricted program was too hard for our solver (supplementary material).
+
+
+
+
+%======================================================================
+\section{When everybody gets a house}\label{sec:nm}
+%======================================================================
+
+When $n=m$, every agent receives a house, and the trade of Lemma~\ref{lem:four} is not available. The following heuristic explains why. Suppose the first $m-2$ agents have chosen and two houses $h,h'$ remain for the last two agents. If these agents disagree on $h$ and $h'$, each receives his favourite under RSD, whoever chooses first. If they agree, exactly one of them receives the common favourite, and RSD gives it to each of them with probability $\frac12$. So, conditionally on what the earlier agents leave, no split of the last two houses is at least as good as RSD's for both agents without coinciding with it. Domination is an unconditional comparison, so this does not prove anything, but it shows that an improvement of RSD would have to work differently. This section turns the heuristic into a theorem about fixed pairs of agents (Section~\ref{sec:pair}) and shows that with five agents there is no improvement at all (Section~\ref{sec:five}).
+
+\subsection{\texorpdfstring{No improvement between two agents}{No improvement between two agents}}\label{sec:pair}
+
+The improvement of Theorem~\ref{thm:main} works, conditionally on the front, by changing the lotteries of two agents only. In a balanced market, we show that a strategy-proof improvement cannot be restricted to a fixed pair of agents across all their possible reports, holding the other agents' rankings fixed.
+
+\begin{proposition}\label{prop:pair}
+Let $n=m$, let $i\neq j$ be agents, and fix the rankings $P_{-ij}$ of all other agents. Let $g$ be an ex-post efficient mechanism such that, at every profile $(p,q,P_{-ij})$ in which $i$ reports $p$ and $j$ reports $q$, every agent other than $i$ and $j$ receives his RSD lottery, and $i$ and $j$ weakly prefer their lotteries under $g$ to those under RSD. If $g$ is strategy-proof for $i$ and $j$ on these profiles, then $i$ and $j$ also receive their RSD lotteries at all of them.
+\end{proposition}
+
+\begin{proof}
+We write $x(p,q)$ for $x(p,q,P_{-ij})$.
+
+\emph{Symmetry.} Let $g'$ give $i$ at $(p,q)$ what $g$ gives $j$ at $(q,p)$, and vice versa, and other agents what $g$ gives them at $(q,p)$. Since RSD is anonymous, $g'$ satisfies the hypotheses, and so does the mixture $\bar g=\frac12(g+g')$. If $\bar g$ gives $i$ and $j$ their RSD lotteries, so do $g$ and $g'$, since both are weakly better for $i$ and $j$ than RSD. So we may assume $x^g_j(p,q)=x^g_i(q,p)$ for all $p,q$.
+
+\emph{Aggregate.} As $n=m$, every efficient assignment assigns every house, so $x^g_{ih}+x^g_{jh}=1-\sum_{k\neq i,j}x^g_{kh}$, and the same holds for RSD. Since the other agents receive their RSD lotteries, the vector $D(p,q)\in\mathbb R^H$ with entries $D_h(p,q)=x^g_{ih}(p,q)-x^{\RSD}_{ih}(p,q)$ satisfies $x^g_{jh}(p,q)-x^{\RSD}_{jh}(p,q)=-D_h(p,q)$, and by symmetry $D(q,p)=-D(p,q)$; in particular $D(p,p)=0$.
+
+\emph{Local changes.} Let $p'$ be obtained from $p$ by exchanging two adjacent houses $a,b$. Every top set of $p$ other than the one that ends with the first of $a,b$ is a top set of $p'$, so by Lemma~\ref{lem:topset}, applied to $g$ and to RSD, $D_h(p,q)=D_h(p',q)$ for all $h\neq a,b$. As $\sum_hD_h=0$, the difference $\Delta(q)=D(p,q)-D(p',q)$ is a multiple of $e_a-e_b$, where $e_h\in\mathbb R^H$ denotes the unit vector of house $h$. By antisymmetry, exchanging two adjacent houses $c,d$ in $q$ changes $D(p,q)$ by a multiple of $e_c-e_d$.
+
+\emph{Separation.} We show that $\Delta(q)$ does not depend on $q$. If $q'$ is obtained from $q$ by exchanging adjacent houses $c,d$ with $\{c,d\}\neq\{a,b\}$, then $\Delta(q)-\Delta(q')$ is a multiple of $e_a-e_b$ and of $e_c-e_d$, hence zero. Any two rankings that order $a$ and $b$ in the same way are connected by such exchanges (bubble sort never exchanges a pair that is already in order), so $\Delta(q)$ depends only on how $q$ orders $a$ and $b$. But $\Delta(p)=D(p,p)-D(p',p)=D(p,p')$ and $\Delta(p')=D(p,p')-D(p',p')=D(p,p')$, and $p,p'$ order $a,b$ differently; so $\Delta$ is constant. Fix a ranking $p_0$. Summing $\Delta$ along a sequence of adjacent exchanges from $p_0$ to $p$ shows that $A(p)=D(p,q)-D(p_0,q)$ does not depend on $q$. Therefore $D(p,q)=A(p)+D(p_0,q)=A(p)-A(q)$.
+
+\emph{Conclusion.} Fix a house $h$. Let $p$ rank $h$ first. Then $D_h(p,q)\geq0$ for all $q$, because $i$ weakly prefers $g$; so $A_h$ attains its maximum at $p$. Let $q$ rank $h$ last. Then $i$, reporting $q$, has at least RSD's probability of $H\setminus\{h\}$ and hence at most RSD's probability of $h$; so $D_h(q,p')\leq0$ for all $p'$, and $A_h$ attains its minimum at $q$. Now let $i$ report $p$ and $j$ report $q$. No efficient assignment gives $h$ to $j$: otherwise $i$ receives some house $h''\neq h$, and exchanging $h$ and $h''$ between $i$ and $j$ would make both better off. So $x_{jh}=0$ under $g$ and under RSD, hence $D_h(p,q)=0$ and $\max A_h=A_h(p)=A_h(q)=\min A_h$. Thus $A_h$ is constant and $D_h\equiv0$. As $h$ was arbitrary, $D\equiv0$.
+\end{proof}
+
+\subsection{\texorpdfstring{Five agents}{Five agents}}\label{sec:five}
+
+Two simple facts drive the proof: Lemma~\ref{lem:topset}, and a counting identity, which we illustrate first.
+
+\begin{example}\label{ex:count}
+Let $n=m=3$; agents 1 and 2 rank $a\succ b\succ c$ and agent 3 ranks $a\succ c\succ b$. The efficient assignments are the serial dictatorship outcomes $(1{:}a,\,2{:}b,\,3{:}c)$, $(2{:}a,\,1{:}b,\,3{:}c)$, $(3{:}a,\,1{:}b,\,2{:}c)$ and $(3{:}a,\,2{:}b,\,1{:}c)$. In each of them exactly two of the following three events happen: agent 1 gets $a$ or $b$; agent 2 gets $a$ or $b$; agent 3 gets $a$. So for every ex-post efficient mechanism the probabilities of these events add up to $2$. If a mechanism moreover weakly dominates RSD, each of the three probabilities is at least its value under RSD; since the sums agree, all three are equal to their values under RSD. In particular agent 3 gets $a$ with probability exactly $\frac13$.
+\end{example}
+
+\begin{lemma}[counting certificate]\label{lem:count}
+Fix a profile $P$, and let $\mathcal I=\{(i,U_k(\succ_i)):i\in N,\ k=0,\ldots,m\}$, where $U_0(\succ_i)=\emptyset$. Let $g$ be an ex-post efficient mechanism that weakly dominates RSD, and let $K\subseteq\mathcal I$ consist of pairs $(i,T)$ with $x^g_i(P,T)=x^{\RSD}_i(P,T)$. Suppose there are weights $c_{i,T}\in\mathbb R$ with $c_{i,T}\geq0$ for every $(i,T)\notin K$, such that the weighted count
+\[
+\sum_{(i,T)\in\mathcal I}c_{i,T}\,\mathbf 1[a(i)\in T]
+\]
+takes the same value at every Pareto efficient assignment $a$ at $P$. Then $x^g_i(P,T)=x^{\RSD}_i(P,T)$ for every $(i,T)\notin K$ with $c_{i,T}>0$.
+\end{lemma}
+
+\begin{proof}
+Let $V$ be the common value of the weighted count at the Pareto efficient assignments at $P$. For a mechanism $f$, the sum $\sum_{(i,T)\in\mathcal I}c_{i,T}x^f_i(P,T)$ is the expected value of the weighted count. Both $g(P)$ and $\RSD(P)$ are supported on Pareto efficient assignments, so
+\[
+\sum_{(i,T)\in\mathcal I}c_{i,T}x^g_i(P,T)=V=\sum_{(i,T)\in\mathcal I}c_{i,T}x^{\RSD}_i(P,T).
+\]
+The terms with $(i,T)\in K$ agree. For $(i,T)\notin K$, weak dominance gives $x^g_i(P,T)\geq x^{\RSD}_i(P,T)$, and $c_{i,T}\geq0$. The remaining differences $c_{i,T}(x^g_i(P,T)-x^{\RSD}_i(P,T))$ are therefore nonnegative and sum to zero. Each vanishes, proving the claim whenever $c_{i,T}>0$.
+\end{proof}
+
+Call a triple $(i,P_{-i},T)$, consisting of an agent, the rankings of the others and a set of houses, a \emph{case}, and call it \emph{settled} for $g$ if $g$ gives $i$ a house in $T$ with the same probability as RSD when $i$ reports a ranking of which $T$ is a top set; by Lemma~\ref{lem:topset}, this probability does not depend on which such ranking $i$ reports. Lemma~\ref{lem:count} settles cases at one profile at a time, and settled cases serve as the set $K$ at other profiles. If all cases are settled, every agent's lottery under $g$ coincides with RSD's at every profile. This is what happens at $n=m=5$.
+
+\begin{theorem}\label{thm:nm5}
+Let $n=m=5$. Every mechanism that is ex-post efficient and strategy-proof and weakly dominates RSD gives every agent at every profile the same lottery as RSD. In particular, RSD is undominated.
+\end{theorem}
+
+\begin{proof}[Proof (computer-assisted)]
+We show that every case is settled for such a mechanism $g$. We may assume that $g$ is anonymous and neutral: the average of $g$ over all renamings of agents and houses has the same properties, and if it coincides with RSD then so does $g$, because $g$ weakly dominates RSD and the average of nonnegative differences vanishes only if each of them does. Up to renaming agents and houses there are
+$1{,}876{,}255$ profile orbits and $2{,}273{,}180$
+nontrivial case orbits (the empty and full top sets are
+automatically settled since $n=m$).
+Both numbers follow from Burnside's lemma.
+After factoring out agent renamings, a profile is a
+multiset of five rankings, while a nontrivial case is
+a multiset of four rankings together with a nonempty
+proper subset of houses.
+A house permutation of order $d$ partitions the $120$
+rankings into $120/d$ cycles of length $d$.
+A multiset is fixed by the permutation if and only if all rankings in each cycle occur with the same multiplicity. Thus we choose a multiset of $r/d$ cycles from the $120/d$ available cycles.
+Thus, the number of fixed multisets of $r$ rankings
+is $\binom{120/d+r/d-1}{r/d}$ if $d$ divides $r$,
+and zero otherwise.
+Furthermore, a house permutation with $c$ cycles on
+the houses fixes $2^c-2$ nonempty proper subsets. For profiles, only the identity and the $24$ five-cycles
+contribute to Burnside's sum. For cases, only the identity,
+the $10$ transpositions, the $15$ products of two disjoint
+transpositions, and the $30$ four-cycles contribute.
+These permutations fix $30$, $14$, $6$, and $2$ nonempty
+proper subsets of houses, respectively.
+
+Thus, summing over the house permutations, the number
+of profile orbits is
+\[
+    \frac{1}{120}
+    \left(\binom{124}{5}+24\cdot24\right)
+    =1{,}876{,}255,
+\]
+and the number of nontrivial case orbits is
+\[
+    \frac{1}{120}
+    \left(
+        30\binom{123}{4}
+        +(10\cdot14+15\cdot6)\binom{61}{2}
+        +30\cdot \binom{30}{1}\cdot2
+    \right)
+    =2{,}273{,}180.
+\] At each profile $P$ we list the Pareto efficient assignments as the outcomes of the $120$ orders (Lemma~\ref{lem:sd}). First, for each of the $6^5$ choices of a top set $T_k$ of each agent  given $P$ (of size $0$ to $5$), we test whether the number of agents $k$ with $a(k)\in T_k$ is the same at all efficient assignments $a$. Each choice that passes is an instance of Lemma~\ref{lem:count} with $K=\emptyset$ and weights $0$ and $1$; together these settle $2{,}162{,}280$ cases. Second, at the $483{,}690$ profiles that contain one of the remaining $110{,}900$ cases, a linear program searches for weights on all agent--top-set pairs (allowing several top sets for each agent) that are nonnegative on unsettled cases and arbitrary on settled ones, such that the weighted count is constant over the efficient assignments. Two rounds settle $110{,}874$ and the last $26$ cases. Every weight vector of the second step is converted to rationals and verified in exact rational arithmetic; the weights of the first step are integers. Since a certificate is verified by evaluating the weighted count at the efficient assignments of one profile, the computation can be checked independently of the programs that found the certificates.
+\end{proof}
+
+The theorem does not use equal treatment of equals, and it uses strategy-proofness only through Lemma~\ref{lem:topset}. The same method settles $n=m=3$ and $n=m=4$, in agreement with the uniqueness results of \cite{BM2001,BZH2026}. As a check, at $(n,m)=(4,3)$ it settles only $59$ of the $66$ cases for RSD, as it must, since last-pair RSD dominates RSD there.
+
+
+
+%======================================================================
+\section{Simulations}\label{sec:sim}
+%======================================================================
+
+How large are the gains of correlation, and how do they depend on the comparison rule and on the market? We compare RSD with last-pair RSD, reverse RSD and the reshuffle.
+
+\paragraph{Setup} Rankings are drawn independently from the Mallows model \cite{Mallows1957}, which gives a ranking $\succ$ probability proportional to $\phi^{\delta(\succ,\succ_0)}$, where $\delta$ is the number of pairs of houses on which $\succ$ and a fixed reference ranking $\succ_0$ disagree and $\phi\in(0,1]$. For $\phi=1$ this is the uniform distribution, known as impartial culture in social choice, and smaller $\phi$ makes rankings more similar. We report the \emph{gain per agent}, the decrease in expected rank compared with RSD, averaged over agents and profiles. As a yardstick for how much RSD loses ex ante, we also report the \emph{RSD--PS gap}, the expected rank under RSD minus that under the probabilistic serial rule (PS) of \cite{BM2001}. Under PS, all agents simultaneously eat, at unit speed, probability shares of their favourite house among those not yet eaten up, until all houses are eaten; an agent receives each house with the probability that he has eaten of it, and nothing with the remaining probability. PS is ordinally efficient but not strategy-proof. The gap compares average expected ranks; it is a welfare benchmark, not a dominance relation. PS need not give every agent a lottery at least as good as RSD's: if agents 1, 2 and 3 rank $a\succ b\succ c$, $a\succ c\succ b$ and $b\succ a\succ c$, then agent 3 receives $b$ with probability $\frac56$ under RSD and $\frac34$ under PS, while agent 1 is better off under the latter. ``Gap closed'' below is therefore a ratio of averages and says nothing about individual agents. For $n=m+1\leq 8$ we compute each sampled profile exactly, by enumerating all pairs of contenders and all orders of the corresponding front (and, for the reshuffle, all comparison orders). For larger markets we sample a front order and its comparison order and add the gain of the corresponding event $C$ of Lemma~\ref{lem:four}, $\frac14\big(|r_i(h)-r_i(h')|+|r_j(h)-r_j(h')|\big)$ if the contenders disagree on the two leftovers and $0$ otherwise; this is the conditional expectation of the gain given $C$, so the estimator is unbiased. We use $300$ profiles with $4{,}000$ sampled orders each for $m\leq30$, and $80$ profiles with $1{,}000$ orders each for $m\in\{50,100\}$. We report $95\%$ confidence intervals. PS is computed by the eating algorithm, and RSD's expected rank is estimated from the same sampled orders.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrlllllr}
+\toprule
+ & & \multicolumn{3}{c}{gain per agent} & & \multicolumn{2}{c}{reverse RSD (\%)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){7-8}
+$m$ & profiles & last-pair & reverse & reshuffle & RSD--PS gap & gap closed & better off\\
+\midrule
+\multicolumn{8}{l}{\emph{exact computation at each sampled profile}}\\
+3 & 6000 & .0138(5) & .0138(5) & .0069(3) & .0260(8) & 53.1 [51.7, 54.5] & 21(1)\\
+4 & 3000 & .0136(4) & .0257(8) & .0149(5) & .0407(11) & 63.2 [61.8, 64.6] & 48(1)\\
+5 & 800 & .0138(5) & .0352(15) & .0227(9) & .0656(26) & 53.7 [51.8, 55.6] & 72(2)\\
+6 & 200 & .0138(8) & .0430(32) & .0298(20) & .0880(59) & 48.9 [46.2, 51.7] & 87(2)\\
+7 & 40 & .0146(16) & .0485(76) & .0355(48) & .1148(179) & 42.3 [37.1, 47.9] & 92(4)\\
+\midrule
+\multicolumn{8}{l}{\emph{Monte Carlo}}\\
+20 & 300 & .0140(1) & .0704(11) & .0638(9) & .3869(86) & 18.2 [17.9, 18.5] & --\\
+50 & 80 & .0137(4) & .0785(10) & .0749(9) & .8245(204) & 9.5 [9.3, 9.7] & --\\
+100 & 80 & .0138(4) & .0803(9) & .0786(8) & 1.2241(182) & 6.6 [6.5, 6.7] & --\\
+\bottomrule
+\end{tabular}
+\caption{Uniformly random profiles, $n=m+1$. ``Profiles'' is the number of sampled profiles. Gains and the gap are in expected rank per agent; the number in parentheses is the half-width of a $95\%$ confidence interval in units of the last digit, so $.0138(5)$ stands for $.0138\pm.0005$. ``Gap closed'' is the gain of reverse RSD as a percentage of the RSD--PS gap, with a bootstrap $95\%$ interval; ``better off'' is the percentage of agents whose lottery under reverse RSD is strictly better than under RSD, which the Monte Carlo runs do not record. The exact averages over all profiles are $\frac1{72}\approx .0139$ for last-pair RSD at every $m$ (Proposition~\ref{prop:value}) and $\frac5{192}\approx.0260$ for reverse RSD at $m=4$. For $m=3$ the swap and the reversal coincide.}
+\label{tab:exact}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig/gains.pdf}
+\caption{Monte Carlo estimates, $n=m+1$. Left: gain per agent for uniformly random profiles against the number of houses. Right: gain per agent at $m=20$ as rankings become more similar (smaller $\phi$). Each point uses $300$ profiles with $4{,}000$ sampled orders ($80$ profiles with $1{,}000$ orders for $m\in\{50,100\}$); bars are $95\%$ confidence intervals over profiles and are mostly smaller than the markers.}
+\label{fig:gains}
+\end{figure}
+
+\paragraph{Findings}
+\begin{enumerate}
+\item \emph{More frequent changes in leftovers yield larger gains under impartial culture} (Table~\ref{tab:exact}, Figure~\ref{fig:gains}, left). Under impartial culture with $n=m+1$, last-pair RSD gains $\frac1{72}$ per agent in expectation at every market size, as Proposition~\ref{prop:value} predicts. Reverse RSD compares with an order that leaves a different house far more often, and its gain grows with $m$, to $0.070$ ($95\%$ confidence interval $0.069$--$0.071$) at $m=20$ and $0.080$ ($0.079$--$0.081$) at $m=100$. The reshuffle compares with an independent random order; it gains less than the reversal in small markets and almost as much in large ones. All these gains are below a tenth of a position in the expected rank of an average agent.
+\item \emph{The gains go to the contenders.} Conditional on the selection of the front and the contenders, only the two contenders can gain. Averaging over these selections distributes the gains across the market, so many agents can receive strictly better lotteries at a given profile. The expected total gain is $n$ times the expected gain per agent. Under reverse RSD at $m=100$ the expected total is $8.1$ ranks ($8.0$--$8.2$), corresponding to an average conditional gain of about four ranks per contender. Under impartial culture the expected total gain for fixed $m$ and a fixed comparison rule does not depend on $n>m$ (Proposition~\ref{prop:value}); at $m=20$ the estimated total stays between $1.45$ and $1.48$ ranks for every $n$ between $21$ and $60$ (half-widths at most $0.03$).
+\item \emph{Relative to the RSD--PS gap, the gains are substantial in small markets} (Table~\ref{tab:exact}). Reverse RSD closes between $42\%$ and $63\%$ of the gap for $m\leq 7$ (at $m=7$, where only $40$ profiles are sampled, the interval is $37\%$--$48\%$), and for $m\geq5$ it makes most agents strictly better off. The gap itself is at most $0.115$ ranks per agent in these markets. In large markets the share closed is smaller ($18\%$ at $m=20$, $9.5\%$ at $m=50$ and $6.6\%$ at $m=100$), because the gap grows with $m$, while the correlation affects only the two selected contenders in each conditional lottery.
+\item \emph{Similar rankings leave less to trade} (Figure~\ref{fig:gains}, right). When rankings are concentrated, contenders rarely disagree on the two leftovers, and the gains shrink: at $m=20$ the gain of reverse RSD falls from $0.070$ for $\phi=1$ to $0.018$ at $\phi=0.6$ ($0.0183\pm0.0007$).
+\end{enumerate}
+
+%======================================================================
+\section{\texorpdfstring{Discussion and open questions}{Discussion and open questions}}\label{sec:disc}
+%======================================================================
+
+\subsection{\texorpdfstring{Welfare and the role of the preference domain}{Welfare and the role of the preference domain}}
+The distinction between access to a scarce resource and the quality of an assignment is central to the improvement. Consider an oversubscribed dormitory in which all rooms are acceptable to every eligible applicant. Under correlated RSD, each applicant still has the same chance of obtaining accommodation as under RSD, and even the distribution of the group of admitted applicants is unchanged. Nevertheless, applicants' lotteries over room types improve in the sense of stochastic dominance. The gain is not a consequence of a particular cardinalization of preferences, nor does it rely on comparing welfare across agents: for every profile, every expected-utility representation consistent with each agent's ranking gives a weak improvement for that agent. Thus the reform is compatible with a policy that preserves equal access while using preference information to improve the quality of assignments.
+
+The domain restriction that all houses are acceptable matters for this conclusion. Erdil \cite{Erdil2014} shows that, on the domain where
+agents may declare objects unacceptable, a strategy-proof
+and individually rational mechanism can dominate another
+such mechanism only if it assigns strictly more objects
+in expectation at some preference profile. In contrast, correlated RSD improves upon
+RSD without changing even the individual probabilities
+of receiving a house. The difference is explained by
+the preference domain: Erdil's proof relies on agents
+being able to declare all objects outside a given top
+set unacceptable, a report that is unavailable in our
+setting. Alva and Manjunath \cite{AM2019} show more generally that, when agents have outside options, a strategy-proof and individually rational mechanism Pareto-improves upon another exactly when it weakly enlarges the set of participants at every profile; with every house acceptable there is no outside option to report, and correlated RSD keeps the set of participants unchanged in distribution. Similarly, Proposition~\ref{prop:bi} illustrates how restricting the domain to a commonly worst-ranked dummy house can invalidate a constrained-efficiency conclusion on the full domain.
+
+\subsection{\texorpdfstring{Incentives and information disclosure}{Incentives and information disclosure}}
+The incentive guarantee of Theorem~\ref{thm:main} is strategy-proofness with respect to the lottery induced by reports made before the relevant random draws are revealed. Unlike ordinary RSD, the implementation in Definition~\ref{def:corr} is not in general strategy-proof for each fixed realization of its randomness. For instance, in Figure~\ref{fig:intro}, suppose agents 2 and 3 form the actual front order $(2,3)$, the comparison order is $(3,2)$, and agent 4 is the first contender. The actual leftover is $b$ and the comparison leftover is $c$. Since $c\succ_4 b$ and $b\succ_1 c$, agent 4 truthfully loses $b$ to agent 1. If agent 4 knew this realization before reporting, he could instead rank $b$ above $c$ and receive $b$ rather than nothing. In contrast, even conditional on the information defining an event $C$ in Lemma~\ref{lem:four}, truth is optimal by the conditional strategy-proofness argument in Theorem~\ref{thm:main}.
+
+This distinction helps relate our result to characterizations of RSD using stronger incentive properties. In particular, Li's obvious strategy-proofness \cite{Li2017} concerns extensive-form implementations, and Pycia and Troyan \cite{PT2026} characterize random priority using obvious strategy-proofness, efficiency and symmetry on their domain. Our example identifies a limitation of the particular implementation in Definition~\ref{def:corr}; it does not by itself rule out an alternative implementation of the same random assignment rule with stronger incentive properties. In practical terms, correlated RSD is naturally suited to centralized procedures that collect rankings before drawing the lottery, rather than procedures in which agents choose sequentially after seeing their realized priorities. The number of operations needed to sample an outcome is comparable to RSD, but computational simplicity and the simplicity of recognizing truthful play are distinct properties.
+
+\subsection{\texorpdfstring{Magnitude and limits of the gains}{Magnitude and limits of the gains}}
+Under impartial culture, Proposition~\ref{prop:value} implies that the expected-rank gain per agent of any mechanism in our correlated RSD family is at most $(m+1)/(12n)$, since $\kappa(\rho)\leq1$. For $n=m+1$ this ceiling is $1/12\approx0.0833$. The simulated gain of reverse RSD at $m=100$ is about $0.080$, or roughly $96\%$ of this ceiling. Thus, for large markets with one surplus agent, choosing a better comparison permutation alone has little room to improve expected ranks further. The modest absolute gains reflect the fact that our construction changes only the final allocation decision, while the large share of the RSD--PS gap closed in small markets shows that this change can be quantitatively meaningful. Larger improvements would require a more extensive change to the allocation rule; the numerical results with several surplus agents in Section~\ref{sec:small} suggest that such improvements are possible.
+
+\subsection{\texorpdfstring{Open questions}{Open questions}}
+Our work leaves several directions for future research. In particular, resolving the following questions may all lead to important discoveries.
+\begin{enumerate}
+\item Is RSD undominated for every $n=m\geq 6$? 
+\item What do the optimal mechanisms of Theorem~\ref{thm:undom} look like beyond four houses, and can one of them be run as easily as RSD?
+\item Which other mechanisms can be improved by correlating random events that they treat as independent, for example the tie-breaking lotteries of deferred acceptance \cite{ABCD2026}?
+\end{enumerate}
+
+%======================================================================
+\section*{Computer assistance in the research}
+The linear program at $(4,3)$ was solved numerically, and a rule defined for all larger $(n,m)$ that reproduces an optimal solution was identified. The supplementary material contains all programs and certificates used in Propositions~\ref{prop:small} and~\ref{prop:bi}, Theorem~\ref{thm:nm5}, Remark~\ref{rem:sym} and Section~\ref{sec:sim}, with a README that lists, for each statement, the program, the command and the expected output. 
+
+\section*{Funding}
+Bal\'azs Pej\'o was supported by the J\'anos Bolyai Research Scholarship of the Hungarian Academy of Sciences (BO/00148/26).
+
+\section*{Declaration of competing interest}
+The authors declare no competing interests.
+
+\section*{Data availability}
+The programs, certificates and simulation outputs are available at \url{https://github.com/pidzso/hb03}.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+The authors used Claude (Anthropic) and ChatGPT (OpenAI) for research exploration and the initial write-up of the result. Multiple revision rounds were then implemented to improve readability, make the paper more accessible and better highlight the main takeaways. The authors take full responsibility for the content of the published article.
+
+\begin{thebibliography}{99}
+
+\bibitem{AS1998}
+A.~Abdulkadiro\u{g}lu and T.~S\"onmez.
+\newblock Random serial dictatorship and the core from random endowments in house allocation problems.
+\newblock \emph{Econometrica} 66(3):689--701, 1998.
+
+\bibitem{AM2019}
+S.~Alva and V.~Manjunath.
+\newblock Strategy-proof Pareto-improvement.
+\newblock \emph{Journal of Economic Theory} 181:121--142, 2019.
+
+\bibitem{Arnosti2023}
+N.~Arnosti.
+\newblock Lottery design for school choice.
+\newblock \emph{Management Science} 69(1):244--259, 2023.
+
+\bibitem{AN2020}
+I.~Ashlagi and A.~Nikzad.
+\newblock What matters in school choice tie-breaking? {H}ow competition guides design.
+\newblock \emph{Journal of Economic Theory} 190:105120, 2020.
+
+\bibitem{AS2014}
+I.~Ashlagi and P.~Shi.
+\newblock Improving community cohesion in school choice via correlated-lottery implementation.
+\newblock \emph{Operations Research} 62(6):1247--1264, 2014.
+
+\bibitem{ABCD2026}
+H.~Aziz, P.~Bir\'o, G.~Cs\'aji and T.~Demeulemeester.
+\newblock Smart lotteries in school choice: Ex-ante Pareto-improvement with ex-post stability.
+\newblock arXiv:2602.10679v2 [cs.GT], 2026.
+
+\bibitem{ABB2013}
+H.~Aziz, F.~Brandt and M.~Brill.
+\newblock The computational complexity of random serial dictatorship.
+\newblock \emph{Economics Letters} 121(3):341--345, 2013.
+
+\bibitem{Bade2020}
+S.~Bade.
+\newblock Random serial dictatorship: The one and only.
+\newblock \emph{Mathematics of Operations Research} 45(1):353--368, 2020.
+
+\bibitem{Basteck2025}
+C.~Basteck.
+\newblock An axiomatization of the random priority rule.
+\newblock arXiv:2506.17997 [econ.TH], 2025.
+
+\bibitem{BE2023}
+C.~Basteck and L.~Ehlers.
+\newblock On (constrained) efficiency of strategy-proof random assignment.
+\newblock \emph{Econometrica} 93(2):569--595, 2025.
+
+\bibitem{BZH2026}
+M.~Ben Zaquen and R.~Holzman.
+\newblock The domain of RSD characterization by efficiency, symmetry, and strategy-proofness.
+\newblock arXiv:2602.01224v1 [econ.TH], 2026.
+
+\bibitem{BH2012}
+A.~Bogomolnaia and E.~J.~Heo.
+\newblock Probabilistic assignment of objects: Characterizing the serial rule.
+\newblock \emph{Journal of Economic Theory} 147(5):2072--2082, 2012.
+
+\bibitem{BM2001}
+A.~Bogomolnaia and H.~Moulin.
+\newblock A new solution to the random assignment problem.
+\newblock \emph{Journal of Economic Theory} 100(2):295--328, 2001.
+
+\bibitem{BGR2023}
+F.~Brandt, M.~Greger and R.~Romen.
+\newblock Towards a characterization of random serial dictatorship.
+\newblock arXiv:2303.11976 [econ.TH], 2023.
+
+\bibitem{CK2010}
+Y.-K.~Che and F.~Kojima.
+\newblock Asymptotic equivalence of probabilistic serial and random priority mechanisms.
+\newblock \emph{Econometrica} 78(5):1625--1672, 2010.
+
+\bibitem{Erdil2014}
+A.~Erdil.
+\newblock Strategy-proof stochastic assignment.
+\newblock \emph{Journal of Economic Theory} 151:146--162, 2014.
+
+\bibitem{EE2008}
+A.~Erdil and H.~Ergin.
+\newblock What's the matter with tie-breaking? {I}mproving efficiency in school choice.
+\newblock \emph{American Economic Review} 98(3):669--689, 2008.
+
+\bibitem{Li2017}
+S.~Li.
+\newblock Obviously strategy-proof mechanisms.
+\newblock \emph{American Economic Review} 107(11):3257--3287, 2017.
+
+\bibitem{Mallows1957}
+C.~L.~Mallows.
+\newblock Non-null ranking models. I.
+\newblock \emph{Biometrika} 44(1/2):114--130, 1957.
+
+\bibitem{Manea2009}
+M.~Manea.
+\newblock Asymptotic ordinal inefficiency of random serial dictatorship.
+\newblock \emph{Theoretical Economics} 4(2):165--197, 2009.
+
+\bibitem{Martini2016}
+G.~Martini.
+\newblock Strategy-proof and fair assignment is wasteful.
+\newblock \emph{Games and Economic Behavior} 98:172--179, 2016.
+
+\bibitem{Nesterov2017}
+A.~S.~Nesterov.
+\newblock Fairness and efficiency in strategy-proof object allocation mechanisms.
+\newblock \emph{Journal of Economic Theory} 170:145--168, 2017.
+
+\bibitem{PS2011}
+P.~A.~Pathak and J.~Sethuraman.
+\newblock Lotteries in student assignment: An equivalence result.
+\newblock \emph{Theoretical Economics} 6(1):1--17, 2011.
+
+\bibitem{PT2026}
+M.~Pycia and P.~Troyan.
+\newblock The random priority mechanism is uniquely simple, efficient, and fair.
+\newblock \emph{Econometrica} 94(5):1603--1650, 2026.
+
+\bibitem{SS2015}
+D.~Sab\'an and J.~Sethuraman.
+\newblock The complexity of computing the random priority allocation matrix.
+\newblock \emph{Mathematics of Operations Research} 40(4):1005--1014, 2015.
+
+\bibitem{Zhou1990}
+L.~Zhou.
+\newblock On a conjecture by {G}ale about one-sided matching problems.
+\newblock \emph{Journal of Economic Theory} 52(1):123--135, 1990.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,7 @@
+== 6 3
+{'reps': 83, 'all_columns': 5176, 'fvars': 294, 'link_rows': 1494, 'sub_rows': 252, 'build_time': 0.03480935096740723, 'G': 15552.0, 'phase1_iters': 20, 'phase2_iters': 20, 'generated_columns': 1521, 'cg_time': 3.275557279586792, 'lp_time': 3.241246223449707, 'full_time': 0.11468958854675293, 'G_full': 15552.0, 'peak_memory_MB': 90.46875}
+== 7 3
+{'reps': 132, 'all_columns': 14520, 'fvars': 555, 'link_rows': 2772, 'sub_rows': 498, 'build_time': 0.09638452529907227, 'G': 108503.99999999953, 'phase1_iters': 24, 'phase2_iters': 12, 'generated_columns': 2943, 'cg_time': 11.937955856323242, 'lp_time': 11.884011268615723, 'full_time': 0.6639838218688965, 'G_full': 108504.0, 'peak_memory_MB': 115.82421875}
+== 8 3
+{'reps': 222, 'all_columns': 38994, 'fvars': 924, 'link_rows': 5328, 'sub_rows': 792, 'build_time': 0.24087190628051758, 'G': 733099.5, 'phase1_iters': 28, 'phase2_iters': 18, 'generated_columns': 5863, 'cg_time': 79.17500734329224, 'lp_time': 79.04365134239197, 'full_time': 3.970733165740967, 'G_full': 733099.4999999963, 'peak_memory_MB': 177.68359375}
+== 5 4

@@ -1,0 +1,6 @@
+{'reps': 19941, 'all_columns': 1805826, 'fvars': 61425, 'link_rows': 478584, 'sub_rows': 98280, 'build_time': 24.72679853439331}
+{'iter': 0, 'lower': 24883199.999991894, 'upper': 3318293605.582892, 'columns': 19941, 'lp_time': 1.4599525928497314, 'elapsed': 44.7401864528656}
+{'iter': 1, 'lower': 24883199.999655724, 'upper': 3825049668636.9, 'columns': 106183, 'lp_time': 2.0618839263916016, 'elapsed': 47.19392371177673}
+{'iter': 2, 'lower': 24883199.998338223, 'upper': 81505636960725.66, 'columns': 187802, 'lp_time': 2.602815866470337, 'elapsed': 50.18415546417236}
+{'iter': 3, 'status': 'HighsModelStatus.kNotset', 'run_status': 'HighsStatus.kError', 'lp_time': 665.7945296764374, 'elapsed': 716.2370035648346}
+{'reps': 19941, 'all_columns': 1805826, 'fvars': 61425, 'link_rows': 478584, 'sub_rows': 98280, 'build_time': 24.72679853439331, 'start_time': 18.15434193611145, 'total_time': 716.2370710372925, 'k_best': 5, 'budget': 900.0, 'mode': 'ipmx', 'peak_memory_MB': 2099.7890625}
