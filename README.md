@@ -7,20 +7,17 @@ colgen/cg_warm.py and prop3_certificates/make_cert_from_topsets.py (the certific
 Run commands from the directory containing the named script unless otherwise stated. For scripts importing
 common modules, add common/ to PYTHONPATH (e.g. `PYTHONPATH=../common python3 verify54.py` from n5m4/).
 To compile the manuscript, run pdflatex on `correlated_rsd_final.tex` (Elsevier class `elsarticle`); the figure `fig/gains.pdf` is a copy of `simulations/gains.pdf`.
-The numbering below follows the revised manuscript. The former prop2_certificates/ directory is now
-prop3_certificates/; all numerical data and certificate files are unchanged.
 Profiles and cases are counted up to renaming agents and houses (see the proofs of Proposition 3 and Theorem 3).
 
 ## Correlated RSD (Section 3, Propositions 1 and 2) -- correlated_rsd/
 - lastpair43.py (~1 s): (4,3), all 1296 profiles, exact arithmetic: last-pair RSD has no strategy-proofness,
-  equal-treatment or dominance violations; it changes the outcome at 450 profiles; G = 72. Output in lastpair43.out.
+  equal-treatment or dominance violations; it changes the outcome at 450 profiles; G = 72.
 - kappa.py (~1 s): kappa of Proposition 2 by enumerating all fronts: swap 1/6 (m = 3, 4), reversal 5/16 (m = 4);
-  G(last-pair RSD) = 72 at (4,3), G(reverse RSD) = 1,036,800 at (5,4). Output in kappa.out.
+  G(last-pair RSD) = 72 at (4,3), G(reverse RSD) = 1,036,800 at (5,4).
 - asymmetric_rule65.py: Remark 1, (6,5) with tau = (1 2 4): agents 1, 4, 5 get a house with probability 299/360 < 5/6.
-  Output in asymmetric_rule65.out.
 - bounded_invariance.py n m swap|reversal [samples] (Proposition 1, Section 3.1): tests bounded invariance in exact
   rational arithmetic, exhaustively (samples = 0) or on random (profile, agent, house a, new ranking below a).
-  Output in bounded_invariance.out: no violation for last-pair RSD at (4,3) (all 5,184 tests), (5,4) and (6,5);
+  Result: no violation for last-pair RSD at (4,3) (all 5,184 tests), (5,4) and (6,5);
   none for reverse RSD at (5,4); 104 of 2,000 random tests violated for reverse RSD at (6,5), with the first one
   printed (agent 6 changes b c d a e to b c d e a; agent 2's probability of d changes from 1/720 to 1/360).
 
@@ -59,8 +56,8 @@ mechanism and no equal treatment is used.
   canonicalizes the keys itself, enumerates the profile orbits (checking that their sizes add up to (m!)^n),
   lists the efficient assignments and RSD's lotteries from all n! orders, and computes B in exact rational
   arithmetic; it also computes the total gain of reverse RSD exactly.
-    python3 check_cert.py 4 3 cert_43.json      -> B = 72 = G(reverse RSD)        (check_cert43.out)
-    python3 check_cert.py 5 4 cert_54.json.gz   -> B = 1036800 = G(reverse RSD)   (check_cert54.out)
+    python3 check_cert.py 4 3 cert_43.json      -> B = 72 = G(reverse RSD)
+    python3 check_cert.py 5 4 cert_54.json.gz   -> B = 1036800 = G(reverse RSD)
 - cert_43.json: 81 multipliers, all on adjacent-swap inequalities; only 3 of them on inequalities with k = t (where
   the top set changes), the others on inequalities between two rankings with the same top set U_k (equalities for
   a strategy-proof mechanism, Lemma 2). sha256 649632c3...b1eab80.
@@ -71,9 +68,9 @@ mechanism and no equal treatment is used.
   multipliers are fractions "p/q". Each entry stands for its whole orbit.
 How the certificates were found (not needed to check them):
 - make_cert.py n m: minimizes B over the multipliers directly (a linear program solved with HiGHS) and rounds to
-  rationals with small denominators. Used for (4,3) (make_cert43.out, under a second). At (5,4) this program has
+  rationals with small denominators. Used for (4,3) (under a second). At (5,4) this program has
   280,800 multipliers and 123,606 assignment rows, and HiGHS did not finish within 50 minutes.
-- make_cert_from_topsets.py n m (PYTHONPATH=../colgen, needs highspy): used for (5,4) (make_cert54.out, about 12
+- make_cert_from_topsets.py n m (PYTHONPATH=../colgen, needs highspy): used for (5,4) (about 12
   minutes). It solves (LP) in the top-set formulation of colgen/ by the simplex method (basis_54.bas caches the
   optimal basis), computes the duals of the optimal basis exactly by iterative refinement in rational arithmetic
   (topset_duals.py), averages the duals of the linking rows over the symmetries of each profile, and then, for each
@@ -112,22 +109,21 @@ Lemma 2); strategy-proofness is equivalent to submodularity of Phi along adjacen
 bound Phi >= Phi_RSD; one column per efficient assignment at an orbit representative links the assignment
 probabilities to Phi. Run with PYTHONPATH=. so that cg.py is found.
 - cg.py n m [--full] [--k K]: two-phase column generation from scratch; with --full it also solves the program with
-  all columns. Logs: run_small.log, run_mid.log (values of G* quoted at the end of Section 4.3), run_k.log;
-  run_big.log, run_big_k5.log: (5,4) not finished. cg_table.py summarizes the logs.
-- full_only.py n m: the program with all columns (full54.log: (5,4), 123,606 columns, G* = 1,036,800, 0.6 GB).
+  all columns. It gives the values of G* quoted at the end of Section 4.3; at (5,4) it did not finish.
+- full_only.py n m: the program with all columns ((5,4): 123,606 columns, G* = 1,036,800, 0.6 GB).
   Numerically computed optimal values (exact dual certificates supplied for (4,3) and (5,4)): (3,3) 0, (4,3) 72, (4,4) 0, (5,3) 1296, (6,3) 15552, (7,3) 108504, (8,3) 733099.5,
   (5,4) 1036800.
 - cg_warm.py n m --time T [--k K] [--mode ipmx|primal]: column generation started from reverse RSD (one column per
   profile: its random assignment), re-optimized with highspy (pip install highspy), stopping after T seconds.
   Every restricted optimum is a mechanism that satisfies the axioms and weakly dominates RSD, so its total gain
   ("lower") is a lower bound on G*. It reproduces (4,3) 72, (5,3) 1296, (6,3) 15552 and (7,3) 108504
-  within seconds, with lower = upper at the end (run_warm_small.log).
-  run_warm64_ipmx.log: (6,4), 19,941 profile orbits, 1,805,826 efficient assignments, G(reverse RSD) = 24,883,200;
+  within seconds, with lower = upper at the end.
+  With --mode ipmx at (6,4): 19,941 profile orbits, 1,805,826 efficient assignments, G(reverse RSD) = 24,883,200;
   three restricted programs (19,941, 106,183 and 187,802 columns) all have the value of reverse RSD, and the fourth
-  ends with a HiGHS error after 666 s (12 minutes in total). run_warm64_primal.log: the same with simplex re-solves;
+  ends with a HiGHS error after 666 s (12 minutes in total). With --mode primal, that is, simplex re-solves,
   the first solve takes 258 s and the first re-solve ends with a HiGHS error. The "upper" column (Lagrangian bound)
   is uninformative here because the duals of these degenerate programs are far from optimal for the full program.
-  These unfinished experiments are retained for transparency; no optimality claim for (6,4) is made in the manuscript.
+  The manuscript makes no optimality claim for (6,4).
 
 ## Simulations (Section 6) -- simulations/
 - sim.c: exact (n=m+1<=8) and Monte Carlo evaluation of the swap (last-pair RSD), depth-k reversals (revK; the full

@@ -1,4 +1,0 @@
-{'reps': 19941, 'all_columns': 1805826, 'fvars': 61425, 'link_rows': 478584, 'sub_rows': 98280, 'build_time': 24.61711287498474}
-{'iter': 0, 'lower': 24883199.999993324, 'upper': 512916259574.6516, 'columns': 19941, 'lp_time': 258.41886043548584, 'elapsed': 301.3579103946686}
-{'iter': 1, 'status': 'HighsModelStatus.kNotset', 'run_status': 'HighsStatus.kError', 'lp_time': 14.589181661605835, 'elapsed': 316.0668776035309}
-{'reps': 19941, 'all_columns': 1805826, 'fvars': 61425, 'link_rows': 478584, 'sub_rows': 98280, 'build_time': 24.61711287498474, 'start_time': 17.91726541519165, 'total_time': 316.06708240509033, 'k_best': 1, 'budget': 900.0, 'mode': 'primal', 'peak_memory_MB': 1370.87109375}

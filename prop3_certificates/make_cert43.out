@@ -1,3 +1,0 @@
-(n,m)=(4,3): 24 profile orbits, 298 efficient assignments, 168 dominance and 336 swap multipliers; built in 0.0s
-LP solved in 0.0s: bound B = 72.000000
-wrote cert_43.json: 0 positive dominance and 81 positive swap multipliers (max denominator 1000); total time 0.0s

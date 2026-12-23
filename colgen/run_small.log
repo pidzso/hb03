@@ -1,8 +1,0 @@
-== 3 3
-{'reps': 10, 'all_columns': 30, 'fvars': 24, 'link_rows': 90, 'sub_rows': 30, 'build_time': 0.0012564659118652344, 'G': 0.0, 'phase1_iters': 4, 'phase2_iters': 2, 'generated_columns': 29, 'cg_time': 0.014492273330688477, 'lp_time': 0.014021873474121094, 'full_time': 0.0016980171203613281, 'G_full': 0.0, 'peak_memory_MB': 75.86328125}
-== 4 3
-{'reps': 24, 'all_columns': 298, 'fvars': 66, 'link_rows': 288, 'sub_rows': 60, 'build_time': 0.003607511520385742, 'G': 72.0, 'phase1_iters': 10, 'phase2_iters': 10, 'generated_columns': 216, 'cg_time': 0.10882449150085449, 'lp_time': 0.10547924041748047, 'full_time': 0.005884885787963867, 'G_full': 72.0, 'peak_memory_MB': 77.34375}
-== 4 4
-{'reps': 762, 'all_columns': 4598, 'fvars': 1522, 'link_rows': 12192, 'sub_rows': 2664, 'build_time': 0.3752920627593994, 'G': 0.0, 'phase1_iters': 10, 'phase2_iters': 6, 'generated_columns': 3975, 'cg_time': 4.126390218734741, 'lp_time': 4.056311368942261, 'full_time': 0.05952739715576172, 'G_full': 0.0, 'peak_memory_MB': 139.1640625}
-== 5 3
-{'reps': 42, 'all_columns': 1320, 'fvars': 156, 'link_rows': 630, 'sub_rows': 144, 'build_time': 0.013684749603271484, 'G': 1296.0, 'phase1_iters': 15, 'phase2_iters': 8, 'generated_columns': 543, 'cg_time': 0.3865237236022949, 'lp_time': 0.3785526752471924, 'full_time': 0.02482914924621582, 'G_full': 1296.0, 'peak_memory_MB': 80.328125}
