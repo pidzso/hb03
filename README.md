@@ -141,3 +141,7 @@ share of profiles changed (exact only), RSD expected rank, PS expected rank.
 The access-preservation and equal-division properties follow analytically from Lemma 3 and Theorem 1.
 The fixed-seed manipulation in Section 7.2 is derived directly from Figure 1. The ceiling of 1/12 ranks
 per agent for n=m+1 under impartial culture follows from Proposition 2; no additional simulation is required.
+
+## License
+
+The programs, certificates and simulation data are under the MIT license (`LICENSE`). The paper is not covered by it.
